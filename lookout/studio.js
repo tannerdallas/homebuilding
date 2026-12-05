@@ -4,6 +4,7 @@
    "region" layers (the picture where shapes change) and colour transfers learned from real renders. The parts are combined here, pixel by pixel. */
 (function () {
   "use strict";
+  var HASH0 = location.hash.slice(1); /* the address the page was opened at */
   var S = window.SJ, $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 
@@ -467,4 +468,6 @@
   if (qv) setView(qv); else
   if (S.views.length) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setView(S.views[0].id); } }, { rootMargin: "600px" }); io.observe($("studio")); }
   else $("studio").style.display = "none";
+  /* opened at a link to a part of the page (#plans, #gallery): go there once the page has taken its shape */
+  (function () { var t = HASH0 && !/^d=/.test(HASH0) && document.getElementById(HASH0); if (!t) return; var n = 0, tick = function () { window.scrollTo(0, t.getBoundingClientRect().top + window.pageYOffset - 56); if (++n < 3) setTimeout(tick, 500); }; setTimeout(tick, 120); })();
 })();

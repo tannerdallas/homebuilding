@@ -1,0 +1,1 @@
+{"id": "pbath", "name": "Primary bath", "kind": "int", "keys": ["btl", "cab", "crn", "ctr", "hwc", "mir", "shw", "wal"], "scope": "pb"}
