@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* an older link to the configurator (a shared build, #plans, #compare) still opens it: the configurator lives at /design now */
-(function(){var h=location.hash.slice(1);if(h&&!/^(barndominiums|st-james|spec-homes|top)$/.test(h))location.replace("design"+location.hash);})();</script>
+(function(){var h=location.hash.slice(1);if(h&&!/^(barndominiums|st-james|spec-homes|research|top)$/.test(h))location.replace("design"+location.hash);})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
@@ -31,10 +31,10 @@ nav a{flex:none;font-size:14px;font-weight:600;color:var(--ink);text-decoration:
 header{padding:34px 0 6px}
 header h1{font-size:clamp(30px,5vw,48px);line-height:1.06}
 header p{color:var(--soft);font-size:16.5px;max-width:38em;margin-top:10px}
-.jump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.jump{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
 .jump a{display:flex;flex-direction:column;justify-content:flex-end;min-height:104px;padding:14px 16px;border-radius:var(--r);text-decoration:none;transition:transform .15s var(--ease)}.jump a:active{transform:scale(.98)}
 .jump b{font-size:16.5px;line-height:1.2}.jump span{font-size:13px;color:#3d434c;margin-top:2px}
-.jump .sand{background:var(--sand)}.jump .sage{background:var(--sage)}.jump .sky{background:var(--sky)}
+.jump .sand{background:var(--sand)}.jump .sage{background:var(--sage)}.jump .sky{background:var(--sky)}.jump .chip{background:var(--chip)}
 section{padding:44px 0 6px}
 .head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .head h2{font-size:clamp(24px,3.2vw,32px);line-height:1.12}.head span{font-size:13.5px;color:var(--soft);font-weight:600}
@@ -58,6 +58,10 @@ section{padding:44px 0 6px}
 .feat .ph{aspect-ratio:auto;min-height:340px}.feat .ph img{position:absolute;inset:0}
 .feat .body{padding:26px 28px 26px;justify-content:center}.feat .body h3{font-size:clamp(24px,3vw,32px)}.feat .line{font-size:15px;margin-top:6px}
 .feat .facts{margin:16px 0 18px}
+/* the research report: the whole cover slide shows, on its own navy */
+.feat.doc .ph{background:#14213d}.feat.doc .ph img{object-fit:contain}
+/* the research sources */
+.srcs{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;border-radius:var(--r);background:var(--chip);padding:20px 24px;margin-top:14px}.srcs h3{font-size:16px;margin:0 0 4px}.srcs ul{list-style:none;padding:0;margin:0}.srcs li{padding:7px 0;border-top:1px solid #e1e3e7;font-size:14.5px}.srcs li a{text-decoration:none;font-weight:600}.srcs li a:hover{text-decoration:underline}.srcs .all{grid-column:1/-1;font-size:13.5px;color:var(--soft);margin:4px 0 0}
 /* side by side */
 .cmp{margin-top:14px;border:1px solid var(--line);border-radius:var(--r);overflow-x:auto;-webkit-overflow-scrolling:touch}
 .cmp summary{list-style:none;cursor:pointer;padding:15px 18px;font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:10px}.cmp summary::-webkit-details-marker{display:none}
@@ -81,12 +85,13 @@ section{padding:34px 0 0}
 .feat{grid-template-columns:1fr;border-radius:var(--r);margin-top:16px}.feat .ph{aspect-ratio:16/10;min-height:0}.feat .body{padding:16px 18px 18px}
 .planrow{display:flex;overflow-x:auto;scrollbar-width:none;margin:4px -18px 16px;padding:0 18px;scroll-snap-type:x proximity;scroll-padding:0 18px}.planrow::-webkit-scrollbar{display:none}.plan{flex:none;width:150px;scroll-snap-align:start}
 .line2{border-radius:var(--r);padding:18px 18px 18px}
+.srcs{grid-template-columns:1fr;padding:16px 18px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important}}
 </style>
 </head>
 <body id="top">
-<nav><div class="wrap"><b>Homes</b><a href="#barndominiums">Barndominiums</a><a href="#st-james">The St. James</a><a href="#spec-homes">Spec homes</a></div></nav>
+<nav><div class="wrap"><b>Homes</b><a href="#barndominiums">Barndominiums</a><a href="#st-james">The St. James</a><a href="#spec-homes">Spec homes</a><a href="#research">Home development research</a></div></nav>
 
 <header><div class="wrap">
 <h1>Homes and design studios</h1>
@@ -95,6 +100,7 @@ section{padding:34px 0 0}
 <a class="sand" href="#barndominiums"><b>Barndominiums</b><span>5 homes</span></a>
 <a class="sage" href="#st-james"><b>The St. James</b><span>1 home</span></a>
 <a class="sky" href="#spec-homes"><b>Spec homes</b><span>7 homes</span></a>
+<a class="chip" href="#research"><b>Home development research</b><span>1 report, 12 sources</span></a>
 </div>
 </div></header>
 
@@ -175,6 +181,26 @@ section{padding:34px 0 0}
 <div class="planrow"><a class="plan" href="design"><img loading="lazy" decoding="async" width="1200" height="750" alt="1,420 Plan, modern farmhouse look" src="img/p14_farm_m.webp"><b>1,420 Plan</b><span>1,420 sq ft<br>3 bed, 2.5 bath</span></a><a class="plan" href="design"><img loading="lazy" decoding="async" width="1200" height="750" alt="1,856 Plan, modern farmhouse look" src="img/p18_farm_m.webp"><b>1,856 Plan</b><span>1,856 sq ft<br>3 bed, 2.5 bath</span></a><a class="plan" href="design"><img loading="lazy" decoding="async" width="1200" height="750" alt="Ranch Plan, modern farmhouse look" src="img/ranch_farm_m.webp"><b>Ranch Plan</b><span>2,544 sq ft<br>3 bed, 2.5 bath</span></a><a class="plan" href="design"><img loading="lazy" decoding="async" width="1200" height="750" alt="2,792 Plan, modern farmhouse look" src="img/small_farm_m.webp"><b>2,792 Plan</b><span>2,792 sq ft<br>3 bed, 2.5 bath</span></a><a class="plan" href="design"><img loading="lazy" decoding="async" width="1200" height="750" alt="1.5-Story Plan, modern farmhouse look" src="img/half_farm_m.webp"><b>1.5-Story Plan</b><span>3,560 sq ft<br>4 bed, 3.5 bath</span></a><a class="plan" href="design"><img loading="lazy" decoding="async" width="1200" height="750" alt="3,928 Plan, modern farmhouse look" src="img/big_farm_m.webp"><b>3,928 Plan</b><span>3,928 sq ft<br>4 bed, 3.5 bath</span></a></div>
 <div class="links"><a class="pill" href="design">Design Your Home</a><a href="design#plans">All floor plans</a><a href="design#compare">Compare homes</a><a href="plans/">Plan sets</a><a href="walkthrough/">3D walk-through</a></div>
 </div>
+</div></section>
+
+<section id="research"><div class="wrap">
+<div class="head"><h2>Home development research</h2><span>1 report, 12 source documents</span></div>
+<p class="lead">Research on building homes for less: costs, methods and what the largest builders do, with the cost studies, playbook, plans and drawings behind it.</p>
+<div class="feat doc">
+<a class="ph" href="research/" aria-label="Building the $350K Home for Less: open the research"><img loading="lazy" decoding="async" width="960" height="540" alt="Cover slide: Building the $350K Home for Less" src="research/s/01_m.webp"></a>
+<div class="body">
+<h3><a href="research/">Building the $350K Home for Less</a></h3>
+<p class="line">Where the cost savings are for a St. Charles and Warren County builder in 2027: the buyer, the cost budget, ten savings moves, construction methods, what the largest builders do, and the risks.</p>
+<div class="facts"><div><b>20</b><span>slides</span></div><div><b>14</b><span>exhibits</span></div><div><b>December</b><span>2026</span></div></div>
+<div class="links"><a class="pill" href="research/">Read the research</a><a href="research/#sources">Sources</a><a href="research/the-350k-home-cost-saving-research.pdf">Report (PDF)</a></div>
+</div></div>
+<!-- research-sources -->
+<div class="srcs">
+<div><h3>Sources: costs and playbook</h3><ul><li><a href="research/cost-saving-playbook/">Cost-Saving Playbook: Plan H and the Home Line</a></li><li><a href="research/plan-h-estimate/">Plan H Material Cost Estimate: Warrenton, MO</a></li><li><a href="research/lowering-costs-missouri/">Lowering Home Building Costs in Missouri</a></li><li><a href="research/st-charles-study/">St. Charles County Homebuilding Study</a></li></ul></div>
+<div><h3>Sources: plans and drawings</h3><ul><li><a href="research/three-bedroom-plan-line/">Efficient Three-Bedroom Plan Line</a></li><li><a href="research/plan-h-bid-set/">Plan H Bid Set: Warrenton, MO</a></li><li><a href="#barndominiums">Barndominium Floor Plans: 2,500 to 4,000 sq ft</a></li><li><a href="design#plans">Efficient Luxury Farmhouse Plans</a></li><li><a href="plans/">Schematic Plan Sets</a></li><li><a href="walkthrough/">Farmhouse 3D Models</a></li><li><a href="research/walkout-basement/">Finished Walkout Basement Plan</a></li><li><a href="research/crossmod-exterior/">Cross-Mod Exterior Redesign</a></li></ul></div>
+<p class="all"><a href="research/#source-documents">All source documents, with downloads</a></p>
+</div>
+<!-- /research-sources -->
 </div></section>
 
 <footer><div class="wrap"><p>Concept plans and computer renderings. Nothing on these pages is a construction document, a quote or an offer.</p></div></footer>
