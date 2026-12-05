@@ -1,0 +1,1 @@
+{"id": "primary", "name": "Primary bedroom", "kind": "int", "keys": ["crn", "flr", "wal", "win"]}
