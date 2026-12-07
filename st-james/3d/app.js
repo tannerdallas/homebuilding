@@ -203,7 +203,7 @@
     marbt: 11, quartz: 11, tgrass: 7, tmulch: 8, tsoil: 8, drive: 8, walk: 8, conc: 8, found: 8, road: 8, gslab: 8, bslab: 8, coping: 8, wcap: 0, scap: 8, mortar: 8, wmortar: 8, oakf: 9, sttread: 9, strail: 9, runner: 12, runnerb: 12, clwood: 9, timber: 9, cedar: 9, fcedar: 9,
     lumber: 9, stud: 9, osb: 9, walnut: 9, linen: 12, linen2: 12, slate: 12, sage: 12, rust: 12, bedding: 12, towel: 12, drape: 12, carpet: 12, rugc: 13, rugb: 13, jute: 13, bsplash: 14 };
   var C2 = { ws1: [0.66, 0.63, 0.57], ws2: [0.7, 0.67, 0.6], ws3: [0.62, 0.6, 0.54], ws4: [0.7, 0.68, 0.62], ws5: [0.6, 0.57, 0.5], brickr: [0.48, 0.45, 0.4], brickw: [0.62, 0.6, 0.56], marbt: [0.36, 0.35, 0.33], fptile: [0.42, 0.41, 0.39], tiled: [0.47, 0.46, 0.43], lvp: [0.1, 0.08, 0.06], tgrass: [0.1, 0.2, 0.05] };
-  var EMIT = { bulb: [1.6, 1.5, 1.3], lshade: [1.25, 1.18, 1.05], ember: [1.6, 0.7, 0.2], screen: [0.02, 0.02, 0.025] };
+  var EMIT = { bulb: [1.6, 1.5, 1.3], lshade: [1.25, 1.18, 1.05], ember: [1.6, 0.7, 0.2], screen: [0.02, 0.02, 0.025], tvon: [1, 1, 1] };
   var LEVEL = { ROOF: 'r', WROOF: 'r', L2: '2', F2: '2', L1: '1', F1: '1', C1: '1', DECK: '1', B0: 'b', BU: 'b', BF: 'b', SITE: 's' };
   var M = null, layers = {}, mats = {}, lmTex = {}, state = {}, D = {}, BK = {}, OWN = {}, cut = 'all', mode = 'model', solid = [], groundM = [], root = new THREE.Group(); scene.add(root);
   function condOk(layer, st) { var cs = layer.split('@'), i, j; for (i = 1; i < cs.length; i++) { var ts = cs[i].split('&'); for (j = 0; j < ts.length; j++) { var kv = ts[j].split('='); if (kv[1].split('|').indexOf(String(st[kv[0]])) < 0) return false; } } return true; }
@@ -223,6 +223,7 @@
     var key = [p.mat, p.sc || '', p.lm, p.sm ? 1 : 0].join('|'); if (mats[key]) return mats[key].m;
     var water = p.mat === 'water', glass = p.alpha < 1 && !water, em = EMIT[p.mat], mat;
     if (em) mat = new THREE.MeshBasicMaterial({ color: new THREE.Color(em[0], em[1], em[2]), side: THREE.DoubleSide });
+    if (p.mat === 'tvon') { mat.toneMapped = false; mat.map = new THREE.TextureLoader().load('tv.webp' + VQ, function (t) { t.encoding = THREE.sRGBEncoding; mat.needsUpdate = true; dirty = true; }); }      /* the hidden television's lit screen: a picture laid over the panel */
     else mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(p.color[0], p.color[1], p.color[2]), roughness: Math.max(p.rough, 0.22), metalness: Math.min(p.metal || 0, 0.2), flatShading: !p.sm, side: THREE.DoubleSide });
     if (water) { mat.transparent = true; mat.opacity = 0.84; mat.roughness = 0.1; mat.color.setRGB(0.08, 0.42, 0.56); mat.envMap = ENV; mat.envMapIntensity = 1.2; }
     else if (p.mat === 'mirror') { mat.color.setRGB(0.93, 0.95, 0.96); mat.metalness = 1; mat.roughness = 0.03; mat.envMap = ENVIN || ENV; mat.envMapIntensity = 1.1; }
@@ -239,6 +240,13 @@
       g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(p.ix === 4 ? new Uint32Array(buf, p.io, p.inn) : new Uint16Array(buf, p.io, p.inn), 1));
       if (p.uo !== undefined) g.setAttribute('uv2', new THREE.BufferAttribute(new Uint16Array(buf, p.uo, n * 2), 2, true));
       if (p.sm) smoothNormals(g);
+      if (p.mat === 'tvon') {                              /* the screen's picture: across the panel's width (the east edge is the left for a viewer on the bed), up its height */
+        var bx = [1e9, -1e9, 1e9, -1e9, 1e9, -1e9], uv = new Float32Array(n * 2), ax;
+        for (i = 0; i < n; i++) for (ax = 0; ax < 3; ax++) { bx[2 * ax] = Math.min(bx[2 * ax], pos[3 * i + ax]); bx[2 * ax + 1] = Math.max(bx[2 * ax + 1], pos[3 * i + ax]); }
+        ax = bx[1] - bx[0] > bx[5] - bx[4] ? 0 : 2;
+        for (i = 0; i < n; i++) { uv[2 * i] = (bx[2 * ax + 1] - pos[3 * i + ax]) / (bx[2 * ax + 1] - bx[2 * ax]); uv[2 * i + 1] = (pos[3 * i + 1] - bx[2]) / (bx[3] - bx[2]); }
+        g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+      }
       var mat = material(p), mesh = new THREE.Mesh(g, mat), e = mats[[p.mat, p.sc || '', p.lm, p.sm ? 1 : 0].join('|')];
       if (mat.transparent) mesh.renderOrder = 2;
       layer(p.layer).add(mesh);
@@ -462,7 +470,7 @@
   /* the choices, in a drawer: every group as a list; the bathrooms as a group of their own, all together or one at a time */
   var BED = ['uf', 'cpt', 'wal', 'cr2', 'win', 'wg', 'idc', 'clb'], ROOMKEYS = { 'Great room': ['fp', 'bi', 'so', 'sf', 'sr', 'cr1', 'flr', 'wal', 'win', 'wg', 'hwc'], 'Kitchen': ['cab', 'isl', 'ctr', 'bsp', 'ch', 'cr1', 'flr', 'wal', 'hwc'], 'Breakfast': ['flr', 'wal', 'cr1', 'win', 'wg'],
     'Dining room': ['flr', 'wal', 'cr1', 'win', 'wg'], 'Foyer': ['od', 'flr', 'wal', 'cr1', 'fd', 'fdc', 'idc'], 'Office': ['od', 'flr', 'wal', 'cr1', 'win', 'wg'], 'Hall': ['so', 'sf', 'sr', 'flr', 'wal', 'cr1', 'idc', 'hwc'], 'Laundry': ['flr', 'wal', 'idc', 'hwc'], 'Pantry': ['flr', 'wal', 'idc'],
-    'Powder room': ['flr', 'cr1', 'idc'], 'Garage': ['gs', 'gdc'], 'Stairs': ['so', 'sf', 'sr', 'flr', 'wal'], 'Stair hall': ['so', 'sf', 'sr', 'uf', 'cpt', 'wal', 'cr2'], 'Upstairs hall': ['so', 'sf', 'sr', 'uf', 'cpt', 'wal', 'cr2', 'idc'], 'Primary bedroom': ['uf', 'cpt', 'wal', 'cr2', 'win', 'wg', 'idc', 'clp'],
+    'Powder room': ['flr', 'cr1', 'idc'], 'Garage': ['gs', 'gdc'], 'Stairs': ['so', 'sf', 'sr', 'flr', 'wal'], 'Stair hall': ['so', 'sf', 'sr', 'uf', 'cpt', 'wal', 'cr2'], 'Upstairs hall': ['so', 'sf', 'sr', 'uf', 'cpt', 'wal', 'cr2', 'idc'], 'Primary bedroom': ['ptv', 'uf', 'cpt', 'wal', 'cr2', 'win', 'wg', 'idc', 'clp'],
     'Primary bath': ['cr2', 'win', 'wg', 'idc'], 'Primary closet': ['clp', 'uf', 'cpt', 'wal', 'cr2'], 'Hall bath': ['cr2', 'idc'], 'Bedroom 2': BED, 'Bedroom 3': BED, 'Bedroom 4': BED, 'Bedroom 2 closet': ['clb', 'uf', 'cpt', 'wal'], 'Bedroom 3 closet': ['clb', 'uf', 'cpt'],
     'Bedroom 4 closet': ['clb', 'uf', 'cpt'], 'Lower level': ['bf', 'sf', 'sr', 'wal', 'idc', 'cab', 'ctr', 'hwc'] }, BATHOF = { 'Primary bath': 'pb', 'Hall bath': 'hb', 'Powder room': 'pw' };
   /* the choices, in a drawer: first those of the room the walker stands in, then every group as a list; the bathrooms as a group of their own, all together or one at a time */
