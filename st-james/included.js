@@ -29,7 +29,7 @@
       name: "Cameras and alarm", line: "Four outdoor cameras and an 8-piece alarm" },
     { k: "wifi", stop: "Every room", at: "In every room", h: "Wi-Fi that reaches all three levels",
       lead: "Three access points sit on the ceilings, one on each level, and each is wired back to the router. That is how offices are built, and it is why the far bedroom and the lower level are not an afterthought. No extenders plugged into hallway outlets.",
-      facts: [["3", "wired access points, one a level"], ["Wi-Fi 7", "the current standard"], ["Cat6", "to each one, run inside the walls"]],
+      facts: [["3", "wired access points, one a level"], ["Wi-Fi 7", "the current standard"], ["500 Mbps", "the speed every room is laid out for"]],
       kit: ["UniFi Cloud Gateway Fiber router", "Three UniFi U7 Lite ceiling access points (Wi-Fi 7), powered through their network cable", "UniFi Lite 8 PoE switch", "Cat6 cable to every access point, camera location and TV wall"],
       name: "Whole-home Wi-Fi 7", line: "Three wired ceiling access points, one on each level" },
     { k: "audio", stop: "Great room", at: "In the great room and kitchen", h: "Music comes from the ceiling",
