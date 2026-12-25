@@ -29,7 +29,7 @@
 .inc-ctl button:active{transform:scale(.96)}.inc-ctl button.on{background:var(--chalk);color:var(--ink)}.inc-ctl button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 .inc-ctl button.go{background:var(--glow);color:#2a1c05}.inc-ctl button.go.on{background:var(--chalk);color:var(--ink)}
 .inc-ctl .sp{flex:1}
-.inc-say{position:absolute;left:12px;right:12px;bottom:10px;margin:0;font-size:12.5px;line-height:1.35;color:var(--chalk);pointer-events:none;text-shadow:0 1px 8px rgba(5,10,25,.9)}
+.inc-say{position:absolute;left:0;right:0;bottom:0;margin:0;padding:30px 12px 10px;font-size:12.5px;line-height:1.35;color:var(--chalk);pointer-events:none;background:linear-gradient(180deg,rgba(9,18,40,0),rgba(9,18,40,.74) 56%,rgba(9,18,40,.9))}
 .inc-say b{font-weight:700;color:var(--glow)}
 .inc-body{padding-top:4px}
 .inc-at{font-size:14.5px;font-weight:600;color:var(--soft)}
@@ -47,6 +47,11 @@
 .inc-also{padding:40px 0 8px;border-top:1px solid var(--line)}
 .inc-also h3{font-size:clamp(22px,2.4vw,28px);line-height:1.12;letter-spacing:-.02em;margin-top:5px}
 .inc-also .inc-lead{max-width:44em}
+.inc-allh{margin-top:34px}
+.inc-all{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;border-top:1px solid var(--line)}
+.inc-all li{border-bottom:1px solid var(--line)}
+.inc-all a,.inc-all span{display:block;padding:13px 0;font-size:14px;line-height:1.4;color:var(--soft);text-decoration:none}
+.inc-all b{display:block;font-size:15.5px;color:var(--ink);margin-bottom:1px}.inc-all a:hover b{text-decoration:underline}
 .inc-next{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:30px;padding:20px 22px;border-radius:var(--r);background:var(--ink);color:#fff}
 .inc-next b{display:block;font-size:19px;letter-spacing:-.01em}.inc-next span{display:block;font-size:13.5px;color:#d5d8de;margin-top:3px}
 .inc-next .row{display:flex;gap:8px;flex-wrap:wrap}.inc-next .pill{background:#fff;color:var(--ink)}.inc-next .pill.line{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
@@ -117,6 +122,7 @@
 /* every room: the three plans, stacked */
 .inc-wifi .ip .fl,.inc-wifi .ip .gp{fill:#1a3466}.inc-wifi .ip .fl{fill-opacity:.8}.inc-wifi .ip .dk{fill:#1a3466;fill-opacity:.5}.inc-wifi .ip .w{fill:var(--chalk)}
 .inc-wifi .lv{transition:opacity .4s}
+.inc-wifi .edge{fill:#0c1b3d;stroke:rgba(156,196,255,.3);stroke-width:.22;stroke-linejoin:round}
 .inc-wifi .ip .i-ring{stroke-width:.32;opacity:.5}
 .inc-wifi .wire{fill:none;stroke:var(--sig);stroke-width:2.4}
 .inc-wifi .ap{fill:var(--glow);stroke:var(--night);stroke-width:2}.inc-wifi .rt{fill:var(--sig);stroke:var(--night);stroke-width:2}
@@ -157,6 +163,12 @@
 .inc-garage .ev{fill:rgba(243,241,236,.08);stroke:var(--chalk);stroke-width:.24}.inc-garage .ev.top{fill:none}
 .inc-garage .bat{fill:var(--glow);opacity:.85}.inc-garage .chg{fill:var(--glow)}.inc-garage .tap{fill:var(--sig)}
 .inc-garage .cab{fill:none;stroke:var(--glow);stroke-width:.3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s var(--ease)}.inc-garage .is-on .cab{stroke-dashoffset:0}
+.inc-garage .kp{fill:#0d1a36;stroke:var(--chalk);stroke-width:1.8}.inc-garage .kd{fill:rgba(243,241,236,.35)}
+.inc-garage .led{fill:var(--warn);transition:fill .3s}.inc-garage .is-unl .led{fill:#7be29a}
+.inc-garage .is-code .k1,.inc-garage .is-code .k3,.inc-garage .is-code .k5,.inc-garage .is-code .k7{animation:incKey .3s both}
+.inc-garage .is-code .k3{animation-delay:.26s}.inc-garage .is-code .k5{animation-delay:.52s}.inc-garage .is-code .k7{animation-delay:.78s}
+.inc-garage .wf circle{fill:var(--sig)}.inc-garage .wf path{fill:none;stroke:var(--sig);stroke-width:2.4;stroke-linecap:round}
+.inc-garage .is-open .wf{animation:incBlink 1s 3}
 .inc-garage .pc{fill:var(--chalk);font-size:50px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 /* behind the walls (drawn in feet) */
 .inc-walls .ip .fl,.inc-walls .ip .gp{fill:#162c59}.inc-walls .ip .dk{fill:rgba(243,241,236,.05)}.inc-walls .ip .w{fill:rgba(243,241,236,.5)}
@@ -178,7 +190,8 @@
 .inc-body{padding-top:18px}
 .inc-art{aspect-ratio:4/3}.inc-street .scene{width:120%;left:-2%}
 .inc-ctl{padding:10px 12px}.inc-ctl button{padding:0 13px}
-.inc-tag{left:16px}
+.inc-tag{left:16px}.inc-say{padding-left:16px;padding-right:16px}
+.inc-all{grid-template-columns:1fr}.inc-allh{margin-top:26px}
 .inc-facts dt{font-size:20px}.inc-facts div{padding:2px 10px}
 .inc-also{padding:26px 0 4px}.inc-next{padding:18px}.inc-next .row{width:100%}.inc-next .pill{flex:1;padding:0 14px}
 }

@@ -18,15 +18,15 @@
       kit: ["Govee Permanent Outdoor Lights Pro, 100 ft: 60 lights at 50 lumens each, rated IP67 for weather", "Colour, warm white and cool white from every light", "Scenes and timers in the app; works with Alexa, Google Assistant and Matter", "A switched outlet in the soffit, so no cord runs down the wall"],
       name: "Roofline lighting", line: "100 ft of permanent, colour-changing lights across the front" },
     { k: "door", stop: "Front door", at: "At the front door", h: "It shows you who is there and lets the right people in",
-      lead: "The doorbell sends the porch to your phone in 4K, wherever you are. The deadbolt opens with a code, your phone or a key, so nobody waits outside and no key hides under the mat.",
-      facts: [["4K", "video at the front door"], ["Grade 1", "deadbolt, the highest residential rating"], ["Codes", "for family, a sitter or a contractor"]],
-      kit: ["Ring Wired Doorbell 4K Pro, hardwired", "Schlage Encode Plus deadbolt with built-in Wi-Fi: keypad, phone, Apple home key or key", "Lock, unlock and check the door from anywhere"],
-      name: "Video doorbell and keypad lock", line: "4K video doorbell and a Wi-Fi keypad deadbolt" },
+      lead: "The doorbell sends the porch to your phone in 4K, wherever you are. The deadbolt opens with a code, your phone or a key, so nobody waits outside and no key hides under the mat. The door from the garage into the house has the same lock.",
+      facts: [["4K", "video at the front door"], ["2", "keypad locks: front door and garage entry"], ["Codes", "for family, a sitter or a contractor"]],
+      kit: ["Ring Wired Doorbell 4K Pro, hardwired", "Two Schlage Encode Plus deadbolts with built-in Wi-Fi, on the front door and the door from the garage: keypad, phone, Apple home key or key", "ANSI Grade 1, the highest residential security rating", "Lock, unlock and check either door from anywhere"],
+      name: "Video doorbell and keypad locks", line: "4K video doorbell, and Wi-Fi keypad deadbolts on the front door and the door from the garage" },
     { k: "yard", stop: "Yard", at: "Around the house", h: "Every door has a sensor and every approach has a camera",
-      lead: "Four cameras watch the front door, the driveway, the back yard and the side yard, and the two floodlight cameras light up when something moves. Indoors, an alarm watches the four outside doors and sounds if one opens when it should not.",
-      facts: [["4", "cameras outside"], ["4K", "at the door, the driveway and the back yard"], ["4", "door sensors and a motion detector"]],
-      kit: ["Ring Floodlight Cam 4K Pro, hardwired, over the driveway and at the back of the house", "Ring Outdoor Cam Plus (2K) on the side yard", "Ring Alarm 8-piece kit: base station with siren and backup battery, keypad, four door sensors, motion detector, range extender", "Doorbell, cameras and alarm in one app"],
-      name: "Cameras and alarm", line: "Four outdoor cameras and an 8-piece alarm" },
+      lead: "Five cameras watch the front door, the driveway, the back yard and both side yards, and the two floodlight cameras light up when something moves. Indoors, an alarm watches the four outside doors and sounds if one opens when it should not.",
+      facts: [["5", "cameras outside"], ["4K", "at the door, the driveway and the back yard"], ["4", "door sensors and a motion detector"]],
+      kit: ["Ring Floodlight Cam 4K Pro, hardwired, over the driveway and at the back of the house", "Two Ring Outdoor Cam Plus (2K), one on each side of the house", "Ring Alarm 8-piece kit: base station with siren and backup battery, keypad, four door sensors, motion detector, range extender", "Doorbell, cameras and alarm in one app"],
+      name: "Cameras and alarm", line: "Five outdoor cameras and an 8-piece alarm" },
     { k: "wifi", stop: "Every room", at: "In every room", h: "Wi-Fi that reaches all three levels",
       lead: "Three access points sit on the ceilings, one on each level, and each is wired back to the router. That is how offices are built, and it is why the far bedroom and the lower level are not an afterthought. No extenders plugged into hallway outlets.",
       facts: [["3", "wired access points, one a level"], ["Wi-Fi 7", "the current standard"], ["500 Mbps", "the speed every room is laid out for"]],
@@ -47,11 +47,11 @@
       facts: [["16", "circuits stay on"], ["9 kW", "on natural gas"], ["Automatic", "start and switch-over"]],
       kit: ["Generac Guardian 10 kW air-cooled standby generator (9 kW on natural gas)", "16-circuit automatic transfer switch", "Status and maintenance alerts on your phone", "Pad and gas connection beside the house", "5-year limited warranty from the maker"],
       name: "Standby generator", line: "Automatic generator on natural gas, backing up 16 circuits" },
-    { k: "garage", stop: "Garage", at: "In the garage", h: "Finished, and ready for an electric car",
-      lead: "A 48-amp charger hangs in the single bay on its own circuit, enough to take most electric cars from low to full overnight. The walls and ceiling are drywalled, both doors open from your phone, and a pressure-washer hookup waits by the driveway.",
-      facts: [["48 A", "charger, up to 11.5 kW"], ["2", "doors that open from your phone"], ["860 sq ft", "drywalled, three bays"]],
-      kit: ["Emporia Classic Level 2 charger, hardwired at 48 A, with a 25 ft cable", "J1772 or NACS (Tesla) plug, chosen before the home is finished", "Its own 60 A circuit", "Belt-drive openers with myQ on both doors", "Drywalled walls and ceiling", "Pressure-washer hookup"],
-      name: "EV charger and finished garage", line: "48 A car charger, drywall, smart openers and a pressure-washer hookup" },
+    { k: "garage", stop: "Garage", at: "In the garage", h: "Ready for an electric car, and it opens from your phone",
+      lead: "A 48-amp charger hangs in the single bay on its own circuit, enough to take most electric cars from low to full overnight. Both garage doors are on the Wi-Fi: open or close them from your phone, and get an alert if one is left open. The door into the house has a keypad lock of its own. The walls and ceiling are drywalled, and a pressure-washer hookup waits by the driveway.",
+      facts: [["48 A", "charger, up to 11.5 kW"], ["2", "Wi-Fi doors, run from your phone"], ["Keypad", "lock on the door into the house"]],
+      kit: ["Emporia Classic Level 2 charger, hardwired at 48 A, with a 25 ft cable", "J1772 or NACS (Tesla) plug, chosen before the home is finished", "Its own 60 A circuit", "Chamberlain or LiftMaster belt-drive openers with built-in Wi-Fi (myQ app) on both doors: open, close and check them from anywhere, an alert when a door is left open, a set time to close", "Schlage Encode Plus keypad deadbolt on the door into the house", "Drywalled walls and ceiling: 860 sq ft, three bays", "Pressure-washer hookup"],
+      name: "EV charger and Wi-Fi garage", line: "48 A car charger, Wi-Fi openers on both doors, a keypad lock on the door into the house, drywall and a pressure-washer hookup" },
     { k: "walls", stop: "Walls", at: "Behind the walls", h: "Wired before the drywall goes up",
       lead: "The cable for all of this is pulled while the walls are open, when it is simple to do well. Network cable runs to every access point, camera and TV wall, speaker wire to each ceiling speaker, and heavy circuits to the charger and the generator switch. It all comes back to one shelf beside the electrical panel.",
       facts: [["Cat6", "to every access point, camera and TV wall"], ["60 A", "circuit for the car charger"], ["200 A", "electrical service"]],
@@ -90,11 +90,13 @@
       STAGES.push({ k: s.k, f: f, stage: stage, api: api || {}, seen: false });
     });
     var also = el("div", "inc-also", '<p class="inc-at">In the kitchen and laundry</p><h3>The appliances are on the Wi-Fi too</h3><p class="inc-lead">The kitchen and laundry appliances are Wi-Fi models from one maker, so a single app shows all of them.</p>' +
+      '<h3 class="inc-allh">The whole list</h3><ul class="inc-all">' + S.included.list.map(function (x) { return "<li>" + (x.k === "also" ? "<span>" : '<a href="#inc-' + x.k + '" data-k="' + x.k + '">') + "<b>" + x.name + "</b>" + x.line + (x.k === "also" ? "</span>" : "</a>") + "</li>"; }).join("") + "</ul>" +
       '<div class="inc-next"><div><b>Now make it yours</b><span id="incMine">Everything above is settled. The finishes are yours to choose.</span></div><div class="row"><button class="pill" type="button" data-go="studio">Choose finishes</button><button class="pill line" type="button" id="incPdf">Download PDF</button></div></div>' +
       '<div class="inc-fine"><p>Equipment is named as specified in December 2026. If a model is no longer made when the home is built, one of equal or better performance takes its place. Product names are trademarks of their owners and are used only to identify the equipment.</p>' +
       "<p>Camera recording and professional alarm monitoring need a plan from the camera maker. Internet service is not included, and Wi-Fi speed depends on the service and the devices you use. The generator backs up the 16 circuits chosen at the electrical walk-through, not the whole house. Charging time depends on the car.</p>" +
       "<p>The coverage, camera and wiring drawings show design intent. Final locations are set on site.</p></div>");
     body.appendChild(also);
+    also.querySelector(".inc-all").addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a"); if (!a) return; e.preventDefault(); e.stopPropagation(); go(a.dataset.k); });
     /* a stop's own link scrolls to it under the row of stops */
     stops.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a"); if (!a) return; e.preventDefault(); e.stopPropagation(); go(a.dataset.k); });
   }
@@ -242,9 +244,9 @@
     set("idle");
   };
 
-  /* ---------- around the house: the lot from above, four cameras and the alarm's door sensors ---------- */
+  /* ---------- around the house: the lot from above, five cameras and the alarm's door sensors ---------- */
   ART.yard = function (art, ctl) {
-    var CAM = [["door", 14.3, 33.4, 90, 66, 27], ["drive", 40, 50.4, 90, 46, 33], ["back", 38, -0.4, -90, 56, 33], ["side", -0.4, 31, -105, 30, 40]], RAD = Math.PI / 180;
+    var CAM = [["door", 14.3, 33.4, 90, 66, 27], ["drive", 40, 50.4, 90, 46, 33], ["back", 38, -0.4, -90, 56, 33], ["side", -0.4, 31, -105, 30, 40], ["side2", 61.4, 45, -72, 30, 40]], RAD = Math.PI / 180;
     function cone(c) { var a0 = (c[3] - c[4]) * RAD, a1 = (c[3] + c[4]) * RAD, r = c[5]; return "M" + c[1] + " " + c[2] + "L" + (c[1] + r * Math.cos(a0)).toFixed(1) + " " + (c[2] + r * Math.sin(a0)).toFixed(1) + "A" + r + " " + r + " 0 0 1 " + (c[1] + r * Math.cos(a1)).toFixed(1) + " " + (c[2] + r * Math.sin(a1)).toFixed(1) + "Z"; }
     function sees(c, p) { var dx = p[0] - c[1], dy = p[1] - c[2], d = Math.hypot(dx, dy); if (d > c[5]) return false; var a = Math.atan2(dy, dx) / RAD - c[3]; a = ((a + 540) % 360) - 180; return Math.abs(a) <= c[4]; }
     var SEN = [[14.3, 33], [38.75, 22.83], [27.7, 0], [31.6, 0]], WAY = [[44, 92], [44, 60], [31, 47.5], [24, 43.6], [20, 40.6], [15.6, 35.6]];
@@ -254,11 +256,11 @@
       '<circle class="i-ring al" cx="14.3" cy="27.5" r="9"/><circle class="i-ring al a2" cx="14.3" cy="27.5" r="9"/><circle class="base" cx="14.3" cy="27.5" r="1.3"/>' +
       SEN.map(function (s, i) { return '<rect class="sen s' + i + '" x="' + (s[0] - 1) + '" y="' + (s[1] - 1) + '" width="2" height="2" rx=".4"/>'; }).join("") +
       CAM.map(function (c) { return '<circle class="cam c-' + c[0] + '" cx="' + c[1] + '" cy="' + c[2] + '" r="1.5"/>'; }).join("") +
-      '<text class="ft" x="38" y="-20">Back yard</text><text class="ft" x="-25" y="9">Side yard</text><text class="ft" x="44.5" y="63">Driveway</text><text class="ft" x="-1" y="55">Front door</text>' +
+      '<text class="ft" x="38" y="-20">Back yard</text><text class="ft" x="-25" y="9">Side yard</text><text class="ft" x="86" y="9">Side yard</text><text class="ft" x="44.5" y="63">Driveway</text><text class="ft" x="-1" y="55">Front door</text>' +
       '<circle class="vis" cx="44" cy="92" r="1.9"/></g>' +
       '<circle class="cam" cx="88" cy="36" r="6.5"/><text class="i-sm" x="102" y="42">Camera</text><rect class="sen" x="82" y="56" width="12" height="12" rx="2.5"/><text class="i-sm" x="102" y="68">Door sensor</text>';
-    var sv = pic(art, h, "The house and lot from above: cameras at the front door, the driveway, the back yard and the side yard, and sensors on the four outside doors");
-    var say = sayer(art), vis = sv.querySelector(".vis"), t = clock(), raf = 0, IDLE = "Four cameras outside, a sensor on each outside door.";
+    var sv = pic(art, h, "The house and lot from above: cameras at the front door, the driveway, the back yard and both side yards, and sensors on the four outside doors");
+    var say = sayer(art), vis = sv.querySelector(".vis"), t = clock(), raf = 0, IDLE = "Five cameras outside, a sensor on each outside door.";
     function hot(k, on) { each(sv.querySelectorAll(".c-" + k), function (n) { n.classList.toggle("hot", on); }); }
     function reset() { t.stop(); cancelAnimationFrame(raf); raf = 0; sv.removeAttribute("class"); CAM.forEach(function (c) { hot(c[0], false); }); say(IDLE); }
     var seg = [], total = 0; for (var i = 1; i < WAY.length; i++) { var d = Math.hypot(WAY[i][0] - WAY[i - 1][0], WAY[i][1] - WAY[i - 1][1]); seg.push(d); total += d; }
@@ -285,8 +287,8 @@
     function P(x, y, z) { return [(OX + (x - y) * C).toFixed(1), (OY + (x + y) * Sn - z * GAP).toFixed(1)]; }
     var h = "", wire = "M" + P(HUB[0], HUB[1], 0).join(" ") + "L" + P(HUB[0], HUB[1], 2).join(" ");
     LV.forEach(function (L, i) {
-      var a = L[2];
-      h += '<g class="lv l' + i + '"><g class="ip" transform="matrix(' + [C, Sn, -C, Sn, OX, OY - i * GAP].map(function (v) { return v.toFixed(3); }).join(" ") + ')">' + plan(L[1]) +
+      var a = L[2], m = "matrix(" + [C, Sn, -C, Sn, OX, OY - i * GAP].map(function (v) { return v.toFixed(3); }).join(" ") + ")";
+      h += '<g class="lv l' + i + '"><g transform="translate(0 9)"><path class="edge" transform="' + m + '" d="' + (L[1] === 0 ? HOUSE : "M0 0H48V23H28.33V33H11.83V37.33H0Z") + '"/></g><g class="ip" transform="' + m + '">' + plan(L[1]) +
         [0, 1, 2].map(function (j) { return '<circle class="i-ring" style="animation-delay:' + (-j * 0.9 - i * 0.35) + 's" cx="' + a[0] + '" cy="' + a[1] + '" r="27"/>'; }).join("") + "</g>" +
         '<text class="i-lab" x="222" y="' + (322 - i * GAP) + '" text-anchor="end">' + L[0] + "</text></g>";
       wire += "M" + P(HUB[0], HUB[1], i).join(" ") + "L" + P(a[0], a[1], i).join(" ");
@@ -294,7 +296,7 @@
     h += '<path class="wire i-flow" d="' + wire + '"/>' + LV.map(function (L, i) { var p = P(L[2][0], L[2][1], i); return '<circle class="ap" cx="' + p[0] + '" cy="' + p[1] + '" r="6"/>'; }).join("");
     var r = P(HUB[0], HUB[1], 0); h += '<rect class="rt" x="' + (r[0] - 6) + '" y="' + (r[1] - 6) + '" width="12" height="12" rx="3"/><text class="i-sm" x="' + (+r[0] + 13) + '" y="' + (+r[1] + 6) + '">Router</text>';
     var sv = pic(art, h, "The three levels of the home stacked, with a Wi-Fi access point on each ceiling wired back to the router");
-    var say = sayer(art), ALL = "Three access points, each on its own cable back to the router.";
+    var say = sayer(art), ALL = "Three access points, each wired back to the router.";
     chips(ctl, [[-1, "All levels"], [2, "Upper"], [1, "Main"], [0, "Lower"]], function (v) { sv.setAttribute("class", v < 0 ? "" : "pick p" + v); say(v < 0 ? ALL : LV[v][3]); });
     say(ALL);
   };
@@ -348,39 +350,53 @@
     say(ON);
   };
 
-  /* ---------- the garage from above: three bays, the charger in the single bay, and both doors ---------- */
+  /* ---------- the garage from above: three bays, the charger in the single bay, both Wi-Fi doors, and the keypad lock on the door into the house ---------- */
   ART.garage = function (art, ctl) {
     function car(x, y, c) { return '<rect class="' + c + '" x="' + x + '" y="' + y + '" width="6.2" height="15.4" rx="1.5"/><rect class="' + c + ' top" x="' + (x + 0.75) + '" y="' + (y + 4.2) + '" width="4.7" height="7.4" rx="1"/>'; }
-    var h = '<g transform="translate(-45 -188) scale(10)"><rect class="apron" x="29.5" y="48" width="30" height="16"/><path class="fl" d="M28 22.83H61V48H48V50H28Z"/>' +
+    function wifi(cx, cy) { return '<g class="wf"><circle cx="' + cx + '" cy="' + (cy + 13) + '" r="2.8"/><path d="M' + (cx - 7) + " " + (cy + 7) + "a10 10 0 0 1 14 0M" + (cx - 13.5) + " " + (cy + 1) + 'a19 19 0 0 1 27 0"/></g>'; }
+    var h = '<g transform="translate(0 8)"><g transform="translate(-45 -160) scale(10)"><rect class="apron" x="29.5" y="48" width="30" height="16"/><path class="fl" d="M28 22.83H61V48H48V50H28Z"/>' +
       '<path class="wl" d="M30 50H28V22.83H37.25M40.25 22.83H61V48H59M50 48H48V50H46"/><path class="gd" d="M30 50H46M50 48H59"/>' +
       car(31.2, 29, "car") + car(38.8, 29, "car") + car(51.4, 28.6, "ev") + '<rect class="bat" x="52.6" y="43.4" width="3.8" height="0" rx=".5"/>' +
       '<path class="cab" pathLength="1" d="M60.2 29.6C59.6 33.4 58.6 33.6 57.6 31.6"/><rect class="chg" x="60.15" y="28.2" width=".75" height="2.6" rx=".2"/><circle class="tap" cx="61.9" cy="49.3" r=".6"/></g>' +
-      '<text class="pc" x="84" y="150">22%</text><text class="i-sm st" x="84" y="180">Not plugged in</text>' +
-      '<text class="i-lab" x="578" y="106">48 A charger</text><text class="i-sm" x="578" y="130">60 A circuit</text><path class="i-ln i-dim" d="M574 312V334"/><text class="i-sm" x="520" y="356" text-anchor="middle">Pressure-washer hookup</text><text class="i-sm" x="343" y="28" text-anchor="middle">Door to the house</text>';
-    var sv = pic(art, h, "The three-bay garage from above, with an electric car on the charger in the single bay"), pc = sv.querySelector(".pc"), st = sv.querySelector(".st"), bat = sv.querySelector(".bat"), raf = 0, on = false;
+      /* the lock, drawn above the opening it is on */
+      '<path class="i-ln i-dim" d="M343 56V64"/><rect class="kp" x="331" y="9" width="24" height="47" rx="6"/><circle class="led" cx="343" cy="17" r="2.6"/>' +
+      [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (i) { return '<circle class="kd k' + i + '" cx="' + (337 + (i % 3) * 6) + '" cy="' + (28 + Math.floor(i / 3) * 8) + '" r="1.9"/>'; }).join("") +
+      '<text class="i-lab lk1" x="368" y="29">Keypad lock</text><text class="i-sm lk2" x="368" y="52">on the door into the house</text>' +
+      wifi(335, 350) + wifi(500, 330) + '<text class="i-lab" x="335" y="398" text-anchor="middle">Wi-Fi doors</text><text class="i-sm ds" x="335" y="421" text-anchor="middle">Both closed</text>' +
+      '<text class="pc" x="84" y="178">22%</text><text class="i-sm st" x="84" y="208">Not plugged in</text>' +
+      '<text class="i-lab" x="578" y="134">48 A charger</text><text class="i-sm" x="578" y="158">60 A circuit</text>' +
+      '<path class="i-ln i-dim" d="M574 340V386"/><text class="i-sm" x="530" y="406" text-anchor="middle">Pressure-washer hookup</text></g>';
+    var sv = pic(art, h, "The three-bay garage from above: an electric car on the charger in the single bay, Wi-Fi openers on both doors, and a keypad lock on the door into the house");
+    var pc = sv.querySelector(".pc"), st = sv.querySelector(".st"), bat = sv.querySelector(".bat"), ds = sv.querySelector(".ds"), lk1 = sv.querySelector(".lk1"), lk2 = sv.querySelector(".lk2"), t = clock(), raf = 0, on = false, unlocked = false;
     function level(v) { pc.textContent = Math.round(v) + "%"; var hh = 12 * v / 100; bat.setAttribute("height", hh.toFixed(2)); bat.setAttribute("y", (43.4 - hh).toFixed(2)); }
-    var plug = btn(ctl, "Plug in for the night", "go", function () {
-      cancelAnimationFrame(raf); on = !on; plug.textContent = on ? "Unplug" : "Plug in for the night"; plug.classList.toggle("on", on); sv.classList.toggle("is-on", on);
+    var plug = btn(ctl, "Plug in the car", "go", function () {
+      cancelAnimationFrame(raf); on = !on; plug.textContent = on ? "Unplug" : "Plug in the car"; plug.classList.toggle("on", on); sv.classList.toggle("is-on", on);
       if (!on) { level(22); st.textContent = "Not plugged in"; return; }
       st.textContent = "Since 9:00 pm"; if (REDUCE) { level(100); st.textContent = "Full by morning"; return; }
       var t0 = performance.now(); (function step(now) { var q = Math.min(1, (now - t0) / 4600); level(22 + 78 * q); if (q < 1) raf = requestAnimationFrame(step); else st.textContent = "Full by morning"; })(t0);
     });
-    btn(ctl, "Open the doors", "", function (b) { var o = sv.classList.toggle("is-open"); b.classList.toggle("on", o); b.textContent = o ? "Close the doors" : "Open the doors"; });
+    btn(ctl, "Open doors", "", function (b) { var o = sv.classList.toggle("is-open"); b.classList.toggle("on", o); b.textContent = o ? "Close doors" : "Open doors"; ds.textContent = o ? "Both open" : "Both closed"; });
+    var code = btn(ctl, "Door code", "", function () {
+      t.stop(); sv.classList.remove("is-code");
+      if (unlocked) { unlocked = false; sv.classList.remove("is-unl"); code.textContent = "Door code"; code.classList.remove("on"); lk1.textContent = "Keypad lock"; lk2.textContent = "on the door into the house"; return; }
+      sv.classList.add("is-code");
+      t.at(1150, function () { unlocked = true; sv.classList.remove("is-code"); sv.classList.add("is-unl"); code.textContent = "Lock door"; code.classList.add("on"); lk1.textContent = "Unlocked"; lk2.textContent = "with your own code"; });
+    });
     level(22);
   };
 
   /* ---------- behind the walls: the main level, and where the cable goes before the drywall ---------- */
   ART.walls = function (art, ctl) {
     var H = [47, 16], RUN = [
-      ["net", [H, [47, 13], [27, 13], [27, 12]]], ["net", [H, [47, 13], [2, 13], [2, 7.85], [0.6, 7.85]]], ["net", [H, [47, 21.5], [15, 21.5], [15, 32.8]]], ["net", [H, [47, 24.5], [40, 24.5], [40, 49.6]]], ["net", [H, [47, 2], [38, 2], [38, 0.4]]], ["net", [H, [47, 21.5], [2, 21.5], [2, 31], [0.4, 31]]],
+      ["net", [H, [47, 13], [27, 13], [27, 12]]], ["net", [H, [47, 13], [2, 13], [2, 7.85], [0.6, 7.85]]], ["net", [H, [47, 21.5], [15, 21.5], [15, 32.8]]], ["net", [H, [47, 24.5], [40, 24.5], [40, 49.6]]], ["net", [H, [47, 2], [38, 2], [38, 0.4]]], ["net", [H, [47, 21.5], [2, 21.5], [2, 31], [0.4, 31]]], ["net", [H, [47, 26], [58.6, 26], [58.6, 45], [60.6, 45]]],
       ["spk", [[1.2, 9.2], [6, 9.2], [6, 3.8], [11.35, 3.8]]], ["spk", [[1.2, 9.2], [6, 9.2], [6, 11.9], [11.35, 11.9]]], ["spk", [[46.6, 9], [44, 9], [44, 4], [41.05, 4]]], ["spk", [[46.6, 9], [44, 9], [44, 11.7], [41.05, 11.7]]],
       ["pwr", [H, [47, 24.5], [60.4, 24.5], [60.4, 29.4]]], ["pwr", [H, [53.5, 16], [53.5, 12.4]]], ["pwr", [H, [47, 21.5], [20, 21.5], [20, 39.6]]]];
-    var h = '<g transform="translate(189.5 95) scale(6.9)"><g class="ip">' + plan(0) + '</g><rect class="pad" x="51.4" y="9" width="4.2" height="3.4" rx=".4"/>' +
+    var h = '<g transform="translate(198.7 92) scale(6.6)"><g class="ip">' + plan(0) + '</g><rect class="pad" x="51.4" y="9" width="4.2" height="3.4" rx=".4"/>' +
       RUN.map(function (r) { return '<path class="run ' + r[0] + '" d="' + line(r[1]) + '"/>'; }).join("") +
       RUN.map(function (r) { var e = r[1][r[1].length - 1]; return '<circle class="end ' + r[0] + '" cx="' + e[0] + '" cy="' + e[1] + '" r=".95"/>'; }).join("") +
       '<rect class="hub" x="45.9" y="14.9" width="2.2" height="2.2" rx=".4"/></g>';
     var sv = pic(art, h, "The main level from above with the cable runs drawn in: network, speaker wire and heavy circuits"), say = sayer(art);
-    var L = [["", "Everything", "Main level. Every run starts at the panel, one level down."], ["net", "Network", "<b>Cat6</b> to the access point, the four cameras and the TV wall."], ["spk", "Speakers", "<b>Speaker wire</b> from each amplifier to its pair in the ceiling."], ["pwr", "Power", "<b>Power</b> for the charger, the generator and the roofline lights."]];
+    var L = [["", "Everything", "Main level. Every run starts at the panel, one level down."], ["net", "Network", "<b>Cat6</b> to the access point, the five cameras and the TV wall."], ["spk", "Speakers", "<b>Speaker wire</b> from each amplifier to its pair in the ceiling."], ["pwr", "Power", "<b>Power</b> for the charger, the generator and the roofline lights."]];
     chips(ctl, L.map(function (l, i) { return [i, l[1]]; }), function (i) { sv.setAttribute("class", L[i][0] ? "only o-" + L[i][0] : ""); say(L[i][2]); });
     say(L[0][2]);
   };
