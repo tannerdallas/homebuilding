@@ -1,6 +1,6 @@
-/* The St. James: what comes standard with the home, as a walk from the street to behind the walls.
-   Every stop is drawn on this house: the dusk picture, the floor plans (taken from site.js, so they stay the plans the page shows) and the lot.
-   Nothing here asks a server for anything; the drawings are SVG and one canvas, built when the page loads and animated only while they are on screen.
+/* The St. James: what comes standard with the home, as a walk from the street to behind the walls, and what each part saves the buyer from doing.
+   Every stop is drawn on this house: its own pictures, the floor plans (taken from site.js, so they stay the plans the page shows) and the lot.
+   Nothing here asks a server for anything but the page's own pictures; the drawings are SVG and canvas, built when the page loads and animated only while they are on screen.
    The list itself (window.SJ.included) is also read by the design studio's summary, the PDF and the specifications. */
 (function () {
   "use strict";
@@ -10,59 +10,91 @@
   var mq = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); }, REDUCE = mq("(prefers-reduced-motion: reduce)");
   var FONT = '"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
 
-  /* ---------- the stops: where you are standing, what you get there, and the equipment that is installed ---------- */
+  /* ---------- the stops: where you are standing, what it does for you, the job it takes off your list, and the equipment that is installed ----------
+     stop: its name in the row at the top; h, lead, facts: what the buyer gets out of it; off: the job nobody has to do; why: a figure and whose it is; kit: the equipment. */
   var STOPS = [
-    { k: "street", stop: "Street", at: "From the street", h: "The roofline lights up for every season",
-      lead: "Permanent lights sit under the eaves and along the gables, out of sight by day. Warm white on an ordinary evening, colour for a holiday or a game, all set from your phone. Nobody climbs a ladder in December.",
-      facts: [["100 ft", "of lights across the front of the home"], ["60", "lights, each one its own colour"], ["75", "scenes ready to use"]],
-      kit: ["Govee Permanent Outdoor Lights Pro, 100 ft: 60 lights at 50 lumens each, rated IP67 for weather", "Colour, warm white and cool white from every light", "Scenes and timers in the app; works with Alexa, Google Assistant and Matter", "A switched outlet in the soffit, so no cord runs down the wall"],
-      why: ["During the holiday season, decorating sends about 160 people a day to the emergency room, and more than four in ten of those injuries are falls.", "U.S. Consumer Product Safety Commission, 2024"], name: "Roofline lighting", line: "100 ft of permanent, colour-changing lights across the front" },
-    { k: "door", stop: "Front door", at: "At the front door", h: "It shows you who is there and lets the right people in",
-      lead: "The doorbell sends the porch to your phone in 4K, wherever you are. The deadbolt opens with a code, your phone or a key, so nobody waits outside and no key hides under the mat. The door from the garage into the house has the same lock.",
-      facts: [["4K", "video at the front door"], ["2", "keypad locks: front door and garage entry"], ["Codes", "for family, a sitter or a contractor"]],
+    { k: "street", stop: "Lights", at: "From the street", h: "Holiday lights, and nobody on a ladder",
+      lead: "They sit under the roofline, out of sight by day. At night, pick a color or a scene from your phone.",
+      facts: [["All year", "nothing to hang, nothing to store"], ["75 scenes", "for holidays and game days"], ["By itself", "on and off at the times you set"]],
+      off: "Hang the holiday lights, then take them down",
+      why: ["During the holidays, decorating sends about 160 people a day to the emergency room.", "U.S. Consumer Product Safety Commission, 2024"],
+      kit: ["Govee Permanent Outdoor Lights Pro, 100 ft: 60 lights at 50 lumens each, rated IP67 for weather", "Color, warm white and cool white from every light", "Scenes and timers in the app; works with Alexa, Google Assistant and Matter", "A switched outlet in the soffit, so no cord runs down the wall"],
+      name: "Roofline lighting", line: "Permanent color lights across the front, set from your phone" },
+    { k: "door", stop: "Doors", at: "At the front door", h: "See who is there, and let the right people in",
+      lead: "The doorbell puts the porch on your phone. The front door and the garage entry open with a code, your phone or a key.",
+      facts: [["Answer", "the door from anywhere"], ["Share", "a code with a sitter, guest or contractor"], ["Check", "that both doors are locked, from bed"]],
+      off: "Change the locks and cut spare keys",
+      why: ["Three in ten American adults have had a package stolen.", "Security.org package theft report, 2026"],
       kit: ["Ring Wired Doorbell 4K Pro, hardwired", "Two Schlage Encode Plus deadbolts with built-in Wi-Fi, on the front door and the door from the garage: keypad, phone, Apple home key or key", "ANSI Grade 1, the highest residential security rating", "Lock, unlock and check either door from anywhere"],
-      why: ["Three in ten American adults have had a package stolen.", "Security.org package theft report, 2026"], name: "Video doorbell and keypad locks", line: "4K video doorbell, and Wi-Fi keypad deadbolts on the front door and the door from the garage" },
-    { k: "yard", stop: "Yard", at: "Around the house", h: "Every door has a sensor and every approach has a camera",
-      lead: "Five cameras watch the front door, the driveway, the back yard and both side yards, and the two floodlight cameras light up when something moves. Indoors, an alarm watches the four outside doors and sounds if one opens when it should not.",
-      facts: [["5", "cameras outside"], ["4K", "at the door, the driveway and the back yard"], ["4", "door sensors and a motion detector"]],
-      kit: ["Ring Floodlight Cam 4K Pro, hardwired, over the driveway and at the back of the house", "Two Ring Outdoor Cam Plus (2K), one on each side of the house", "Ring Alarm 8-piece kit: base station with siren and backup battery, keypad, four door sensors, motion detector, range extender", "Doorbell, cameras and alarm in one app"],
-      why: ["76% of home buyers want security cameras, 36 points more than ten years ago.", "National Association of Home Builders, 2024"], name: "Cameras and alarm", line: "Five outdoor cameras and an 8-piece alarm" },
-    { k: "wifi", stop: "Every room", at: "In every room", h: "Wi-Fi that reaches all three levels",
-      lead: "Three access points sit on the ceilings, one on each level, and each is wired back to the router. That is how offices are built, and it is why the far bedroom and the lower level are not an afterthought. No extenders plugged into hallway outlets.",
-      facts: [["3", "wired access points, one a level"], ["Wi-Fi 7", "the current standard"], ["500 Mbps", "the speed every room is laid out for"]],
-      kit: ["UniFi Cloud Gateway Fiber router", "Three UniFi U7 Lite ceiling access points (Wi-Fi 7), powered through their network cable", "UniFi Lite 8 PoE switch", "Cat6 cable to every access point, camera location and TV wall"],
-      why: ["The average home with internet now has about 18 connected devices.", "Parks Associates, 2026"], name: "Whole-home Wi-Fi 7", line: "Three wired ceiling access points, one on each level" },
-    { k: "audio", stop: "Great room", at: "In the great room and kitchen", h: "Music comes from the ceiling",
-      lead: "Speakers are set flush in the ceiling of the great room and the kitchen: nothing on a shelf, no wires to hide. Play one room or both, straight from the music apps already on your phone.",
-      facts: [["2", "rooms, played together or apart"], ["4", "speakers flush in the ceiling"], ["Any phone", "plays to them over Wi-Fi"]],
+      name: "Video doorbell and keypad locks", line: "4K doorbell, and keypad deadbolts on the front door and the door from the garage" },
+    { k: "yard", stop: "Cameras", at: "Around the house", h: "The house keeps watch for you",
+      lead: "Cameras and floodlights wake when something moves outside. An alarm sounds if a door opens when it should not, and your phone tells you.",
+      facts: [["Every side", "front, back and both side yards"], ["Every door", "a sensor on all four outside doors"], ["One app", "for doorbell, cameras and alarm"]],
+      off: "Buy cameras, climb up and mount them",
+      why: ["76% of home buyers want security cameras, 36 points more than ten years ago.", "National Association of Home Builders, 2024"],
+      kit: ["Ring Floodlight Cam 4K Pro, hardwired, over the driveway and at the back of the house", "Two Ring Outdoor Cam Plus (2K), one on each side of the house", "Ring Alarm 8-piece kit: base station with siren and backup battery, keypad, four door sensors, motion detector, range extender", "Doorbell, cameras and alarm in one app; recording and professional monitoring need a plan from the maker"],
+      name: "Cameras and alarm", line: "Five outdoor cameras and an alarm on the four outside doors" },
+    { k: "wifi", stop: "Wi-Fi", at: "In every room", h: "Strong Wi-Fi on all three floors",
+      lead: "Each level has its own access point in the ceiling, wired back to the router. Work in the office, stream in the basement, call from the far bedroom.",
+      facts: [["3 levels", "covered, basement included"], ["No boxes", "or extenders in the hallway outlets"], ["500 Mbps", "what every room is laid out for"]],
+      off: "Chase Wi-Fi dead spots with extenders",
+      why: ["The average home with internet now has about 18 connected devices.", "Parks Associates, 2026"],
+      kit: ["UniFi Cloud Gateway Fiber router", "Three UniFi U7 Lite ceiling access points (Wi-Fi 7), powered through their network cable", "UniFi Lite 8 PoE switch", "Cat6 cable to every access point, camera location and TV wall", "Internet service is yours to choose, and speed depends on it"],
+      name: "Whole-home Wi-Fi 7", line: "A wired ceiling access point on each of the three levels" },
+    { k: "audio", stop: "Music", at: "In the great room and kitchen", h: "Music in the ceiling, nothing on the shelf",
+      lead: "Speakers sit flush in the great room and kitchen ceilings. Play either room, or both, from the music app already on your phone.",
+      facts: [["No wires", "to hide or trip over"], ["Two rooms", "together, or each its own"], ["Any phone", "plays to them over Wi-Fi"]],
+      off: "Find room for speakers and hide the wires",
       kit: ["Two WiiM Amp streaming amplifiers, one for each room, 60 W a channel", "Two pairs of in-ceiling speakers", "AirPlay 2, Google Cast and Spotify Connect", "Speaker wire run inside the walls"],
-      name: "Ceiling speakers", line: "In-ceiling speakers in the great room and kitchen, two zones" },
-    { k: "air", stop: "Each floor", at: "On each floor", h: "Each floor keeps its own temperature",
-      lead: "The home is heated and cooled in two zones, each with its own smart thermostat. The bedrooms can run cooler at night without chilling the kitchen, and a sensor in a second room lets each thermostat follow where people are, not just the hall it hangs in.",
-      facts: [["2", "zones: main level and upstairs"], ["2", "room sensors included"], ["Air quality", "watched, with a reminder when the filter is due"]],
-      kit: ["Two ecobee Smart Thermostat Premium, in the foyer and the upper hall", "A SmartSensor with each, for a second room", "Built-in air quality monitor and filter reminders", "Siri or Alexa built in; works with Apple Home, Alexa and SmartThings"],
-      why: ["A certified smart thermostat saves about 8% on heating and cooling, around $50 a year.", "ENERGY STAR, U.S. Environmental Protection Agency"], name: "Smart thermostats", line: "A smart thermostat and a room sensor for each of the two zones" },
-    { k: "power", stop: "Power cut", at: "When the power goes out", h: "The house carries on",
-      lead: "A standby generator sits beside the house on the home's natural gas line. When utility power fails it starts by itself and takes over the circuits that matter: the refrigerator, the furnace, the lights, the garage doors and the Wi-Fi. Nobody has to be home, and there is no fuel to fetch.",
-      facts: [["16", "circuits stay on"], ["9 kW", "on natural gas"], ["Automatic", "start and switch-over"]],
-      kit: ["Generac Guardian 10 kW air-cooled standby generator (9 kW on natural gas)", "16-circuit automatic transfer switch", "Status and maintenance alerts on your phone", "Pad and gas connection beside the house", "5-year limited warranty from the maker"],
-      why: ["The average U.S. electricity customer was without power for about 11 hours in 2024, nearly twice the yearly average of the ten years before.", "U.S. Energy Information Administration, 2025"], name: "Standby generator", line: "Automatic generator on natural gas, backing up 16 circuits" },
-    { k: "garage", stop: "Garage", at: "In the garage", h: "Ready for an electric car, and it opens from your phone",
-      lead: "A 48-amp charger hangs in the single bay on its own circuit, enough to take most electric cars from low to full overnight. Both garage doors are on the Wi-Fi: open or close them from your phone, and get an alert if one is left open. The door into the house has a keypad lock of its own. The walls and ceiling are drywalled, and a pressure-washer hookup waits by the driveway.",
-      facts: [["48 A", "charger, up to 11.5 kW"], ["2", "Wi-Fi doors, run from your phone"], ["Keypad", "lock on the door into the house"]],
-      kit: ["Emporia Classic Level 2 charger, hardwired at 48 A, with a 25 ft cable", "J1772 or NACS (Tesla) plug, chosen before the home is finished", "Its own 60 A circuit", "Chamberlain or LiftMaster belt-drive openers with built-in Wi-Fi (myQ app) on both doors: open, close and check them from anywhere, an alert when a door is left open, a set time to close", "Schlage Encode Plus keypad deadbolt on the door into the house", "Drywalled walls and ceiling: 860 sq ft, three bays", "Pressure-washer hookup"],
-      why: ["Owners of electric cars do 86% of their charging at home.", "J.D. Power home charging study, 2026"], name: "EV charger and Wi-Fi garage", line: "48 A car charger, Wi-Fi openers on both doors, a keypad lock on the door into the house, drywall and a pressure-washer hookup" },
-    { k: "walls", stop: "Walls", at: "Behind the walls", h: "Wired before the drywall goes up",
-      lead: "The cable for all of this is pulled while the walls are open, when it is simple to do well. Network cable runs to every access point, camera and TV wall, speaker wire to each ceiling speaker, and heavy circuits to the charger and the generator switch. It all comes back to one shelf beside the electrical panel.",
-      facts: [["Cat6", "to every access point, camera and TV wall"], ["60 A", "circuit for the car charger"], ["200 A", "electrical service"]],
+      name: "Ceiling speakers", line: "Great room and kitchen, played together or apart" },
+    { k: "air", stop: "Comfort", at: "On each floor", h: "Comfortable on every floor, in any weather",
+      lead: "A heat pump cools in summer and warms the mild days. A high-efficiency gas furnace takes over when it is truly cold. The house switches; you just pick a temperature.",
+      facts: [["Two zones", "cool bedrooms, warm kitchen"], ["Quiet", "the furnace runs low most of the time"], ["Less gas", "for the same heat as an older furnace"]],
+      off: "Replace a tired furnace or air conditioner",
+      why: ["This furnace turns 96% of its gas into heat. Older systems manage 56% to 70%.", "Range for older systems: U.S. Department of Energy"],
+      kit: ["High-efficiency gas furnace: 96% AFUE, two-stage, with a variable-speed blower", "Heat pump, 15.2 SEER2 or better, for cooling and for heat on milder days", "Two zones, each with its own damper: upstairs, and the main and lower levels", "Two ecobee Smart Thermostat Premium, in the foyer and the upper hall, each with a sensor for a second room", "Siri or Alexa built in; works with Apple Home, Alexa and SmartThings", "Sized for this house by a room-by-room load calculation"],
+      name: "Two-zone heating and cooling", line: "Heat pump, 96% gas furnace and a smart thermostat for each zone" },
+    { k: "fresh", stop: "Fresh air", at: "While you sleep", h: "Fresh, clean air with the windows shut",
+      lead: "Stale air goes out and fresh air comes in, day and night, with most of the heat kept. A filter and a humidifier do the rest.",
+      facts: [["Always on", "nothing to open, fill or empty"], ["Filtered", "dust, pollen, smoke and pet dander"], ["Not so dry", "kinder to winter skin and wood floors"]],
+      off: "Fill a humidifier in every bedroom",
+      why: ["Americans spend about 90% of their time indoors, where some pollutants are often two to five times higher than outside.", "U.S. Environmental Protection Agency"],
+      kit: ["Energy recovery ventilator: fresh air around the clock, sized for the whole house", "MERV 13 filter for the whole house, the grade the EPA recommends for a better filter; the thermostat says when to change it", "Whole-house humidifier on the furnace, run from the thermostat", "Fans in both baths and the powder room, and a range hood ducted outside"],
+      name: "Fresh air, filter and humidifier", line: "Whole-house ventilator, MERV 13 filter and humidifier" },
+    { k: "water", stop: "Hot water", at: "In the shower", h: "Hot water that does not run out",
+      lead: "A tankless heater warms water as you use it, so the last shower is as hot as the first. A pump keeps hot water close to the primary bath.",
+      facts: [["Back to back", "showers stay hot"], ["No waiting", "at the primary bath"], ["No tank", "to run dry, or leak in the basement"]],
+      off: "Shop for a bigger water heater",
+      why: ["Tankless water heaters last about 20 years. Tank heaters last 10 to 15.", "U.S. Department of Energy"],
+      kit: ["Condensing tankless gas water heater, 199,000 Btu/h", "Recirculation pump, with a return line from the primary bath", "A shut-off for every fixture, together on one manifold", "How many taps can run hot at once depends on their flow and on how cold the incoming water is"],
+      name: "Tankless hot water", line: "Heats as you use it, with a pump that keeps the primary bath hot" },
+    { k: "power", stop: "Backup power", at: "When the power goes out", h: "The street goes dark. Your house comes back on.",
+      lead: "A standby generator on the natural gas line starts by itself and brings back the heat, the refrigerator, the lights and the Wi-Fi.",
+      facts: [["Automatic", "even when nobody is home"], ["No gas cans", "it runs on the home's gas line"], ["16 circuits", "for what matters most"]],
+      off: "Buy a generator and store the gas for it",
+      why: ["The average U.S. electricity customer lost power for about 11 hours in 2024, nearly twice the yearly average of the decade before.", "U.S. Energy Information Administration, 2025"],
+      kit: ["Generac Guardian 10 kW air-cooled standby generator (9 kW on natural gas)", "16-circuit automatic transfer switch: the circuits are chosen at the electrical walk-through, and it is not the whole house", "Status and maintenance alerts on your phone", "Pad and gas connection beside the house", "5-year limited warranty from the maker"],
+      name: "Standby generator", line: "Automatic backup power on natural gas for 16 circuits" },
+    { k: "garage", stop: "Garage", at: "In the garage", h: "Never drive back to check the garage door",
+      lead: "Both doors run from your phone, tell you when one is left open, and can close on a schedule. A fast charger is on the wall for an electric car, now or later.",
+      facts: [["Closed", "and your phone says so"], ["Charged", "a full car by morning"], ["Finished", "drywall, and a pressure-washer hookup"]],
+      off: "Book an electrician for a car charger",
+      why: ["Owners of electric cars do 86% of their charging at home.", "J.D. Power home charging study, 2026"],
+      kit: ["Chamberlain or LiftMaster belt-drive openers with built-in Wi-Fi (myQ app) on both doors: open, close and check them from anywhere, an alert when a door is left open, a set time to close", "Emporia Classic Level 2 charger, hardwired at 48 A on its own 60 A circuit, with a 25 ft cable", "J1772 or NACS (Tesla) plug, chosen before the home is finished", "Schlage Encode Plus keypad deadbolt on the door into the house", "Drywalled walls and ceiling: 860 sq ft, three bays", "Pressure-washer hookup"],
+      name: "Wi-Fi garage and car charger", line: "Doors you run from your phone, a 48 A charger, a keypad lock, drywall and a pressure-washer hookup" },
+    { k: "walls", stop: "Wiring", at: "Behind the walls", h: "The part that is hard to add later",
+      lead: "All of this runs on cable and heavy circuits pulled while the walls are open. In a finished house, that means cutting drywall, patching and painting.",
+      facts: [["No holes", "to cut, patch and repaint"], ["Ready", "200 A service, and cable at every TV wall"], ["One shelf", "where all of it meets, by the panel"]],
+      off: "Cut into finished walls to run cable",
+      why: ["Home listings that mention hardwired Ethernet or Cat6 rose 66% from 2024 to 2025.", "Realtor.com Home Trends Report, 2025"],
       kit: ["Cat6 home runs to each access point, camera location and TV wall", "Speaker wire to each ceiling speaker", "Doorbell transformer and wiring at the front door", "Switched soffit outlet for the roofline lights", "60 A circuit to the charger; transfer switch and gas connection for the generator", "A shelf and outlet for the network equipment"],
-      why: ["Home listings that mention hardwired Ethernet or Cat6 rose 66% from 2024 to 2025.", "Realtor.com Home Trends Report, 2025"], name: "Pre-wiring", line: "Cat6, speaker wire and heavy circuits run before the drywall" }
+      name: "Pre-wiring", line: "Cat6, speaker wire and heavy circuits already in the walls" }
   ];
-  var ALSO = { name: "Smart appliances", line: "Wi-Fi kitchen and laundry appliances from one maker, on one app" };
-  S.included = { stops: STOPS, also: ALSO, list: STOPS.map(function (s) { return { k: s.k, name: s.name, line: s.line }; }).concat([{ k: "also", name: ALSO.name, line: ALSO.line }]) };
+  var ALSO = { k: "also", off: "Shop for appliances and wait for delivery", name: "Smart appliances", line: "Kitchen and laundry appliances from one maker, on one app" };
+  S.included = { stops: STOPS, also: ALSO, list: STOPS.concat([ALSO]).map(function (s) { return { k: s.k, off: s.off, name: s.name, line: s.line }; }) };
   function lc(t) { return /^(Cat6|Wi-Fi|[A-Z0-9][A-Z0-9])/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); }   /* for the middle of a sentence */
-  if (S.specs) S.specs.splice(1, 0, { h: "Standard technology and power", items: S.included.list.map(function (x) { return x.name + ": " + lc(x.line); }) });
-  if (S.foot) S.foot.push("The technology and power equipment on the Included page is standard with the home. The electrical sheets in the plan set were drawn before it was set and still show the car-charger circuit as an option; they are to be updated to match.");
+  if (S.specs) S.specs.splice(1, 0, { h: "Standard technology, comfort and power", items: S.included.list.map(function (x) { return x.name + ": " + lc(x.line); }) });
+  if (S.foot) S.foot.push("The technology, comfort and power equipment on the Included page is standard with the home. The plan set and the basement picture were drawn before it was settled: they still show an air conditioner, a 50-gallon water heater and the car-charger circuit as an option, and are to be updated to match.");
 
   /* ---------- the page ---------- */
   var ART = {}, STAGES = [];
@@ -71,34 +103,36 @@
     function set(i) { bs.forEach(function (b, j) { b.classList.toggle("on", j === i); b.setAttribute("aria-pressed", j === i); }); }
     return set;
   }
+  var TICK = '<i class="inc-tick" aria-hidden="true"></i>', COUNT = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen"];
   function build() {
-    var top = el("div", "wrap inc-top", "<h2>It all comes with the house</h2><p class=\"lead\">Every St. James is built with what is on this page already in place: wired before the drywall goes up, installed, and working on the day you move in. None of it is an upgrade. Walk through it from the street.</p>");
+    var top = el("div", "wrap inc-top", '<h2>It all comes with the house. Just move in.</h2><p class="lead">Cameras, Wi-Fi, backup power, endless hot water: bought, installed and working before you get the keys. None of it is an upgrade, and none of it is your job.</p><a class="inc-skip" href="#inc-done" data-k="done">See the whole list</a>');
     var rail = el("div", "inc-rail", '<div class="wrap"><div class="inc-stops" id="incStops" role="navigation" aria-label="What is included, from the street to behind the walls"></div></div>'), stops = rail.querySelector(".inc-stops");
-    var body = el("div", "wrap");
+    var body = el("div", "wrap"), list = S.included.list;
     root.appendChild(top); root.appendChild(rail); root.appendChild(body);
     STOPS.forEach(function (s, i) {
       var a = el("a", i ? "" : "on", s.stop); a.href = "#inc-" + s.k; a.dataset.k = s.k; stops.appendChild(a);
       var f = el("article", "inc-f"); f.id = "inc-" + s.k; f.dataset.k = s.k;
       var stage = el("div", "inc-stage inc-" + s.k), art = el("div", "inc-art"), ctl = el("div", "inc-ctl");
       stage.appendChild(art); stage.appendChild(ctl); f.appendChild(stage);
-      var b = el("div", "inc-body", '<p class="inc-at">' + s.at + "</p><h3>" + s.h + '</h3><p class="inc-lead">' + s.lead + "</p>" + (s.why ? '<p class="inc-why">' + s.why[0] + "<cite>" + s.why[1] + "</cite></p>" : "") +
+      var b = el("div", "inc-body", '<p class="inc-at">' + s.at + "</p><h3>" + s.h + '</h3><p class="inc-lead">' + s.lead + "</p>" +
         '<dl class="inc-facts">' + s.facts.map(function (x) { return "<div><dt>" + x[0] + "</dt><dd>" + x[1] + "</dd></div>"; }).join("") + "</dl>" +
-        '<details class="inc-kit"><summary>Standard equipment<i aria-hidden="true"></i></summary><ul>' + s.kit.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></details>");
+        '<p class="inc-off">' + TICK + "<span><small>Off your list</small><s>" + s.off + "</s></span></p>" +
+        (s.why ? '<p class="inc-why">' + s.why[0] + "<cite>" + s.why[1] + "</cite></p>" : "") +
+        '<details class="inc-kit"><summary>Exactly what you get<i aria-hidden="true"></i></summary><ul>' + s.kit.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></details>");
       f.appendChild(b); body.appendChild(f);
       var api = null; try { api = ART[s.k] ? ART[s.k](art, ctl, stage) : null; } catch (e) { if (window.console) console.error(e); }
       if (!ctl.children.length) ctl.hidden = true;
       STAGES.push({ k: s.k, f: f, stage: stage, api: api || {}, seen: false });
     });
-    var also = el("div", "inc-also", '<p class="inc-at">In the kitchen and laundry</p><h3>The appliances are on the Wi-Fi too</h3><p class="inc-lead">The kitchen and laundry appliances are Wi-Fi models from one maker, so a single app shows all of them.</p>' +
-      '<h3 class="inc-allh">The whole list</h3><ul class="inc-all">' + S.included.list.map(function (x) { return "<li>" + (x.k === "also" ? "<span>" : '<a href="#inc-' + x.k + '" data-k="' + x.k + '">') + "<b>" + x.name + "</b>" + x.line + (x.k === "also" ? "</span>" : "</a>") + "</li>"; }).join("") + "</ul>" +
-      '<div class="inc-next"><div><b>Now make it yours</b><span id="incMine">Everything above is settled. The finishes are yours to choose.</span></div><div class="row"><button class="pill" type="button" data-go="studio">Choose finishes</button><button class="pill line" type="button" id="incPdf">Download PDF</button></div></div>' +
-      '<div class="inc-fine"><p>Equipment is named as specified in December 2026. If a model is no longer made when the home is built, one of equal or better performance takes its place. Product names are trademarks of their owners and are used only to identify the equipment. A figure credited to another organization is its own, from the year shown.</p>' +
-      "<p>Camera recording and professional alarm monitoring need a plan from the camera maker. Internet service is not included, and Wi-Fi speed depends on the service and the devices you use. The generator backs up the 16 circuits chosen at the electrical walk-through, not the whole house. Charging time depends on the car.</p>" +
-      "<p>The coverage, camera and wiring drawings show design intent. Final locations are set on site.</p></div>");
-    body.appendChild(also);
-    also.querySelector(".inc-all").addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a"); if (!a) return; e.preventDefault(); e.stopPropagation(); go(a.dataset.k); });
-    /* a stop's own link scrolls to it under the row of stops */
-    stops.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a"); if (!a) return; e.preventDefault(); e.stopPropagation(); go(a.dataset.k); });
+    var end = el("div", "inc-end", '<div class="inc-done"><h2><span>Your move-in list,</span> <span>already done</span></h2><p class="inc-lead">' + COUNT[list.length] + " jobs that usually start the week you move in. In a St. James, somebody has already done them.</p>" +
+      '<ul class="inc-all">' + list.map(function (x) { var t = x.k === "also" ? "span" : "a"; return "<li><" + t + (x.k === "also" ? "" : ' href="#inc-' + x.k + '" data-k="' + x.k + '"') + ' class="r">' + TICK + "<span><s>" + x.off + "</s><b>" + x.name + "</b><em>" + x.line + "</em></span></" + t + "></li>"; }).join("") + "</ul></div>" +
+      '<div class="inc-left"><h3>All that is left for you</h3><ul><li><b>Choose your finishes</b>Siding, cabinets, floors and fixtures. The pictures change as you choose.</li><li><b>Pick an internet provider</b>The equipment is in place for whichever one you like.</li><li><b>Bring your phone to the final walk-through</b>The apps go on it there, and you leave with everything working.</li></ul></div>' +
+      '<div class="inc-next"><div><b>Now make it yours</b><span>The house is settled, and the finishes are still open. Choose yours and see them in every room.</span></div><div class="row"><button class="pill" type="button" data-go="studio">Choose your finishes</button><button class="pill line" type="button" id="incShare">Share this home</button><button class="pill line" type="button" id="incPdf">Download PDF</button></div></div>' +
+      '<div class="inc-fine"><p>Equipment is named as specified in December 2026. If a model is no longer made when the home is built, one of equal or better performance takes its place. Product names belong to their owners and only identify the equipment. A figure credited to someone else is theirs, from the year shown.</p>' +
+      "<p>Internet service, camera recording and professional alarm monitoring are not included. The generator backs up 16 chosen circuits, not the whole house. Charging time depends on the car. The drawings and the effects over the pictures show what the equipment does, not measurements; final locations are set on site.</p></div>");
+    end.querySelector(".inc-done").id = "inc-done"; body.appendChild(end);
+    /* a link to a stop, or to the list, scrolls to it under the row of stops */
+    root.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[data-k]"); if (!a) return; e.preventDefault(); e.stopPropagation(); go(a.dataset.k); });
   }
   function offset() { return window.innerWidth > 900 ? 122 : 56; }
   function go(k, instant) {
@@ -317,24 +351,131 @@
     return { show: function () { if (loaded) return; loaded = true; each(box.querySelectorAll("image"), function (im) { im.setAttribute("href", im.getAttribute("data-src")); }); } };
   };
 
-  /* ---------- each floor: the house in section, two zones, and what each is set to through the day ---------- */
+  /* ---------- each floor: the house in section, its two zones, and which machine is working for them ---------- */
   ART.air = function (art, ctl) {
-    var h = '<g transform="translate(0 -24)"><path class="i-ln" d="M166 152L400 46L634 152"/><rect class="z z2" x="190" y="152" width="420" height="112"/><rect class="z z1" x="190" y="264" width="420" height="178"/>' +
-      '<path class="i-ln" d="M190 152V442H610V152"/><path class="i-ln i-dim" d="M190 264H610M190 376H610M120 442H680"/>' +
-      [["z2", 208, "Upstairs", "Sensor: a bedroom"], ["z1", 320, "Main level", "Sensor: great room"]].map(function (z) {
-        return '<circle class="dial" cx="236" cy="' + z[1] + '" r="23"/><circle class="dot" cx="236" cy="' + z[1] + '" r="5"/><text class="deg t-' + z[0] + '" x="272" y="' + (z[1] + 19) + '">71°</text>' +
-          '<text class="i-lab" x="398" y="' + (z[1] - 4) + '">' + z[2] + '</text><text class="i-sm" x="398" y="' + (z[1] + 21) + '">' + z[3] + "</text>";
-      }).join("") + '<text class="i-sm" x="400" y="416" text-anchor="middle">Lower level, on the main zone</text></g>';
-    var sv = pic(art, h, "The house in section: upstairs is one heating and cooling zone, the main and lower levels are the other"), say = sayer(art);
-    var SC = [["Evening", 71, 71, "Evening: both floors hold 71° while everyone is up."], ["Overnight", 68, 66, "Overnight: upstairs drops to 66°, the main level holds 68°."], ["Away", 62, 62, "Nobody home: both zones set back to 62° to save energy."]];
-    function tint(tp) { var q = Math.max(0, Math.min(1, (tp - 62) / 9)), a = [63, 111, 184], b = [226, 151, 90]; return "rgb(" + a.map(function (v, i) { return Math.round(v + (b[i] - v) * q); }).join(",") + ")"; }
-    function set(i) { var s = SC[i]; sv.querySelector(".z1").style.fill = tint(s[1]); sv.querySelector(".z2").style.fill = tint(s[2]); sv.querySelector(".t-z1").textContent = s[1] + "°"; sv.querySelector(".t-z2").textContent = s[2] + "°"; say(s[3]); }
-    chips(ctl, SC.map(function (s, i) { return [i, s[0]]; }), set); set(0);
+    function zone(n, y, name, note) {
+      return '<rect class="z ' + n + '" x="232" y="' + y + '" width="404" height="96"/><circle class="dial" cx="292" cy="' + (y + 48) + '" r="20"/><circle class="dot" cx="292" cy="' + (y + 48) + '" r="4.5"/>' +
+        '<text class="deg t-' + n + '" x="324" y="' + (y + 66) + '">70°</text><text class="i-lab" x="430" y="' + (y + 45) + '">' + name + '</text><text class="i-sm" x="430" y="' + (y + 70) + '">' + note + "</text>" +
+        [0, 1, 2].map(function (i) { var x = 578 + i * 20; return '<path class="wv" style="animation-delay:' + (-i * 0.4) + 's" d="M' + x + " " + (y + 84) + "c-9 -12 9 -22 0 -34s9 -22 0 -34" + '"/>'; }).join("");
+    }
+    var h = '<g transform="translate(0 -30)"><path class="i-ln" d="M206 152L434 52L662 152"/>' + zone("z2", 152, "Upstairs", "Bedrooms") + zone("z1", 248, "Main level", "and lower level") +
+      '<path class="i-ln" d="M232 152V446H636V152"/><path class="i-ln i-dim" d="M232 248H636M232 344H636M74 446H716"/>' +
+      '<path class="duct" d="M336 372V358H250V174"/>' +
+      '<g class="mc fur"><circle class="i-ring" cx="336" cy="409" r="58"/><rect class="bx" x="308" y="372" width="56" height="74" rx="6"/><path class="fl" d="M336 434c-11 0 -16 -8 -14 -16c2 -8 10 -11 11 -24c9 6 17 15 17 26c0 8 -5 14 -14 14z"/></g>' +
+      '<text class="i-lab" x="382" y="402">Gas furnace</text><text class="i-sm s-fur" x="382" y="427">Resting</text>' +
+      '<path class="ls" d="M164 424H308"/><g class="mc hp"><circle class="i-ring" cx="128" cy="416" r="54"/><rect class="bx" x="92" y="386" width="72" height="60" rx="7"/><circle class="fan" cx="128" cy="416" r="20"/><path class="blade" d="M128 416c-3 -8 1 -15 6 -17c3 7 0 13 -6 17c8 1 13 7 12 12c-7 0 -12 -5 -12 -12c-7 4 -15 2 -17 -3c6 -4 13 -2 17 3z"/></g>' +
+      '<text class="i-lab" x="92" y="344">Heat pump</text><text class="i-sm s-hp" x="92" y="369">Resting</text>' +
+      '<text class="deg out" x="90" y="206">12°</text><text class="i-sm" x="92" y="234">outside</text></g>';
+    var sv = pic(art, h, "The house in section: upstairs is one heating and cooling zone, the main and lower levels are the other, with a gas furnace in the basement and a heat pump beside the house"), say = sayer(art);
+    var SC = [["January", 12, 70, 68, "gas", "<b>January.</b> The gas furnace takes over by itself."], ["July", 94, 74, 73, "cool", "<b>July.</b> The heat pump cools both floors."],
+      ["October", 46, 70, 68, "warm", "<b>October.</b> The heat pump warms the house without burning any gas."], ["Bedtime", 30, 70, 65, "gas", "<b>Bedtime.</b> The bedrooms cool down for sleeping. Downstairs stays at 70°."]];
+    function q(c) { return sv.querySelector(c); }
+    function set(i) {
+      var c = SC[i], m = c[4]; sv.setAttribute("class", "m-" + m + (c[2] - c[3] > 3 ? " split" : ""));
+      q(".out").textContent = c[1] + "°"; q(".t-z1").textContent = c[2] + "°"; q(".t-z2").textContent = c[3] + "°";
+      q(".s-fur").textContent = m === "gas" ? "Heating" : "Fan only"; q(".s-hp").textContent = m === "cool" ? "Cooling" : m === "warm" ? "Heating" : "Resting"; say(c[5]);
+    }
+    chips(ctl, SC.map(function (c, i) { return [i, c[0]]; }), set); set(0);
   };
 
-  /* ---------- a power cut: the utility line drops, the generator starts, and the chosen circuits come back ---------- */
+  /* ---------- a picture of this home with something moving over it: the picture, a tint, and a canvas drawn in the picture's own coordinates (1600 x 1000).
+     ax is the edge the picture keeps when a stage crops it: 0 left, 0.5 the middle, 1 right. The canvas runs only while the stage is on screen. ---------- */
+  function photo(art, src, label, ax, draw) {
+    var img = el("img", "i-ph"), tint = el("div", "i-tint"), cv = el("canvas"), c = cv.getContext("2d"), p = { c: c, tint: tint }, on = false, raf = 0, last = 0;
+    img.alt = label; img.decoding = "async"; img.style.objectPosition = ax * 100 + "% 50%"; art.appendChild(img); art.appendChild(tint); art.appendChild(cv);
+    function size() { var r = art.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1), w = Math.round(r.width * d), h = Math.round(r.height * d); if (!w) return; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } p.s = Math.max(w / 1600, h / 1000); p.ox = (w - 1600 * p.s) * ax; p.oy = (h - 1000 * p.s) / 2; }
+    function frame(dt, t) { if (!p.s) return; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.setTransform(p.s, 0, 0, p.s, p.ox, p.oy); c.globalAlpha = 1; draw(p, dt, t); }
+    function loop(now) { raf = 0; if (!on) return; var dt = Math.min(0.05, (now - last) / 1000); last = now; frame(dt, now / 1000); raf = requestAnimationFrame(loop); }
+    window.addEventListener("resize", function () { if (on) size(); });
+    p.still = function () { size(); frame(0, 0); };
+    p.show = function () { if (!img.src) img.src = src; size(); if (REDUCE) return p.still(); if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(loop); };
+    p.hide = function () { on = false; cancelAnimationFrame(raf); raf = 0; };
+    return p;
+  }
+  function glow(rgb, hard) {                                 /* a soft round spot, drawn once and stamped many times */
+    var n = 64, v = document.createElement("canvas"), x = v.getContext("2d"), g = x.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2); v.width = v.height = n;
+    g.addColorStop(0, "rgba(" + rgb + ",1)"); g.addColorStop(hard || 0.25, "rgba(" + rgb + ",.55)"); g.addColorStop(1, "rgba(" + rgb + ",0)"); x.fillStyle = g; x.fillRect(0, 0, n, n); return v;
+  }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function bez(a, b, c, d, t) { var u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d; }
+
+  /* ---------- fresh air: the primary bedroom, and what the ventilator, the filter and the humidifier do in it.
+     Air rises from the floor registers under the two windows, crosses the room and leaves over the door on the left, as on the mechanical plan. ---------- */
+  ART.fresh = function (art, ctl) {
+    var mode = 0, T = 0, motes = [], ribs = [], drops = [], hum = 18, SRC = [[1440, 800, 1], [772, 612, 0.7]];
+    var DUST = glow("255,226,150"), STALE = glow("236,190,150"), DROP = glow("170,205,255", 0.4);
+    function rib(age) { var r = SRC[Math.random() < 0.62 ? 0 : 1], big = r[2]; return { x0: r[0] + rnd(-70, 70) * big, y0: r[1], x1: r[0] - rnd(-60, 60), y1: rnd(120, 420), x2: rnd(420, 760), y2: rnd(90, 420), x3: rnd(60, 130), y3: rnd(270, 420), t: age || 0, v: rnd(0.13, 0.2), w: rnd(4, 11) }; }
+    function start(m) {
+      mode = m; T = 0; hum = 18; motes = []; drops = [];
+      var n = m === 2 ? 26 : m === 1 ? 54 : 120;
+      for (var i = 0; i < n; i++) { var x = m === 0 ? 1560 - Math.pow(Math.random(), 1.25) * 1420 : rnd(180, 1500), y = rnd(m === 1 ? 260 : 110, 900); motes.push({ x: x, y: y, x0: x, y0: y, r: m === 1 ? rnd(46, 120) : rnd(5, 15), a: m === 1 ? rnd(0.08, 0.2) : rnd(0.45, 1), ph: rnd(0, 6.3), go: (m === 0 ? 1.7 : 1.1) + (x - 150) / 1400 * 2.1 + rnd(0, 0.7), d: 0.9 + (x - 100) / 900, t: 0 }); }
+      if (m === 2) for (i = 0; i < 90; i++) { var q = SRC[i % 3 ? 0 : 1]; drops.push({ x0: q[0] + rnd(-60, 60), y0: q[1], x: rnd(200, 1520), y: rnd(130, 820), t: -rnd(0, 3.4), v: rnd(0.22, 0.4), r: rnd(6, 13), ph: rnd(0, 6.3) }); }
+      if (!ribs.length) for (i = 0; i < 26; i++) ribs.push(rib(Math.random()));
+      p.tint.style.opacity = [0.28, 0.64, 0.38][m]; hud.hidden = m !== 2; if (REDUCE) { T = 9; hum = 35; motes = []; hud.firstChild.textContent = "35%"; p.still(); }
+    }
+    function draw(p, dt) {
+      var c = p.c; T += dt; c.lineCap = "butt";
+      var show = Math.min(1, Math.max(0, (T - (mode === 1 ? 0.2 : 1)) / 1.2)), many = mode === 1 ? 26 : 13;
+      ribs.forEach(function (b, i) {                          /* the air itself */
+        if (i >= many) return; b.t += b.v * dt; if (b.t > 1.3) { ribs[i] = b = rib(0); } var al = Math.min(1, b.t * 5) * show * (mode === 1 ? 0.46 : 0.3), n = 20, L = 0.3;
+        for (var j = 0; j < n; j++) { var t0 = b.t - L * (j + 1) / n, t1 = b.t - L * j / n; if (t0 < 0) break; if (t1 > 1) continue; var en = Math.sin(Math.PI * (j + 0.5) / n); c.strokeStyle = "rgba(200,222,255," + (al * en * en).toFixed(3) + ")"; c.lineWidth = b.w * (0.35 + 0.65 * en); c.beginPath(); c.moveTo(bez(b.x0, b.x1, b.x2, b.x3, t0), bez(b.y0, b.y1, b.y2, b.y3, t0)); c.lineTo(bez(b.x0, b.x1, b.x2, b.x3, t1), bez(b.y0, b.y1, b.y2, b.y3, t1)); c.stroke(); }
+      });
+      var sp = mode === 1 ? STALE : DUST;
+      motes = motes.filter(function (m) {                     /* dust and pollen, or the stale air of a closed room, on the way to the filter */
+        var al = m.a * Math.min(1, T / 0.7), r = m.r;
+        if (T > m.go) { m.t += dt / m.d; if (m.t >= 1) return false; var e = m.t * m.t * (1.6 - 0.6 * m.t); m.x = bez(m.x0, m.x0 - 160, 420, 80, e); m.y = bez(m.y0, m.y0 - 120, 250, 330, e); al *= Math.min(1, (1 - m.t) * 3); r *= 1 - 0.35 * m.t; }
+        else { m.x0 = m.x = m.x + Math.sin(T * 0.9 + m.ph) * 9 * dt; m.y0 = m.y = m.y + Math.cos(T * 0.7 + m.ph) * 8 * dt; }
+        c.globalAlpha = al; c.drawImage(sp, m.x - r, m.y - r, r * 2, r * 2); return true;
+      });
+      if (mode === 0 && T > 6 && motes.length < 7 && Math.random() < dt * 1.6) { var x = rnd(1380, 1500), y = rnd(330, 640); motes.push({ x: x, y: y, x0: x, y0: y, r: rnd(5, 12), a: 0.8, ph: 0, go: T, d: rnd(2.6, 3.6), t: 0 }); }
+      drops.forEach(function (d) { d.t += dt * d.v; if (d.t < 0) return; var t = Math.min(1, d.t), e = 1 - Math.pow(1 - t, 2.4), x = d.x0 + (d.x - d.x0) * e + Math.sin(T * 0.8 + d.ph) * 8, y = d.y0 + (d.y - d.y0) * e + Math.cos(T * 0.6 + d.ph) * 7; c.globalAlpha = Math.min(1, t * 5) * 0.72; c.drawImage(DROP, x - d.r, y - d.r, d.r * 2, d.r * 2); });
+      if (mode === 2 && hum < 35) { hum = Math.min(35, 18 + Math.max(0, T - 0.8) * 3.6); hud.firstChild.textContent = Math.round(hum) + "%"; }
+      c.globalAlpha = 1;
+    }
+    var p = photo(art, "v/primary/base.jpg", "The primary bedroom, with fresh air crossing it from the windows to the door", 0.5, draw), hud = el("p", "inc-hud", "<b>18%</b>humidity"); art.appendChild(hud);
+    var say = sayer(art), TX = ["<b>Pollen season.</b> Dust, pollen and dander leave with the air and stop at the filter.", "<b>Overnight.</b> Stale air goes out and fresh air comes in, with the windows shut.", "<b>Dry January.</b> The humidifier puts back the moisture winter takes out."];
+    chips(ctl, [[0, "Pollen season"], [1, "Overnight"], [2, "Dry January"]], function (v) { start(v); say(TX[v]); }); say(TX[0]); hud.hidden = true;
+    return { enter: function () { start(0); }, show: p.show, hide: p.hide };
+  };
+
+  /* ---------- hot water: the primary bath with the shower running behind its glass, and the hall bath beside it when two run at once ---------- */
+  ART.water = function (art, ctl) {
+    var mode = -1, T = 0, fog = 0, rain = [], mist = [], STEAM = glow("255,255,255", 0.3), hall = new Image(), IN = [690, 200, 480, 360];   /* the part of the hall bath's picture that is shown, x y w h */
+    function drop(first) { var x = rnd(-1, 1); return { u: x, t: first ? Math.random() : 0, v: rnd(1.4, 2), l: rnd(0.06, 0.12), a: rnd(0.3, 0.72), w: rnd(1.8, 3.6) }; }
+    for (var i = 0; i < 130; i++) rain.push(drop(true));
+    for (i = 0; i < 16; i++) mist.push({ x: rnd(20, 420), y: rnd(0, 900), r: rnd(110, 230), v: rnd(36, 80), ph: rnd(0, 6.3) });
+    function fall(c, cx, y0, y1, w0, w1, k, on) {             /* water from y0 to y1, w0 wide at the head and w1 at the floor; k thins the strokes for the small picture */
+      rain.forEach(function (d, i) {
+        if (k < 1 && i % 3) return; var t0 = Math.max(0, d.t - d.l), f = function (t) { return t * (0.55 + 0.45 * t); }, y = f(d.t), yb = f(t0);
+        c.strokeStyle = "rgba(226,238,255," + (d.a * on).toFixed(3) + ")"; c.lineWidth = d.w * k; c.beginPath(); c.moveTo(cx + d.u * (w0 + (w1 - w0) * yb), y0 + (y1 - y0) * yb); c.lineTo(cx + d.u * (w0 + (w1 - w0) * y), y0 + (y1 - y0) * y); c.stroke();
+      });
+    }
+    function draw(p, dt) {
+      var c = p.c, on = Math.min(1, T / 0.5); T += dt; if (mode < 0) return; fog = Math.min(1, fog + dt / 5.5);
+      rain.forEach(function (d, i) { d.t += d.v * dt; if (d.t > 1) rain[i] = drop(false); });
+      c.save(); c.beginPath(); c.moveTo(0, 0); c.lineTo(418, 0); c.lineTo(500, 950); c.lineTo(180, 1000); c.lineTo(0, 1000); c.closePath(); c.clip(); c.lineCap = "round"; c.fillStyle = "rgba(11,23,49,.26)"; c.fillRect(0, 0, 520, 1000);
+      fall(c, 236, -30, 965, 70, 150, 1, on);
+      mist.forEach(function (m) { m.y -= m.v * dt; if (m.y < -200) { m.y = 1040; m.x = rnd(20, 420); } var x = m.x + Math.sin(T * 0.5 + m.ph) * 26; c.globalAlpha = (0.05 + 0.13 * fog) * Math.min(1, (1100 - m.y) / 300); c.drawImage(STEAM, x - m.r, m.y - m.r, m.r * 2, m.r * 2); });
+      c.globalAlpha = 1; var g = c.createLinearGradient(0, 0, 0, 1000); g.addColorStop(0, "rgba(236,242,250," + (0.1 + 0.26 * fog).toFixed(3) + ")"); g.addColorStop(1, "rgba(236,242,250," + (0.03 + 0.1 * fog).toFixed(3) + ")"); c.fillStyle = g; c.fillRect(0, 0, 520, 1000); c.restore();
+      if (mode === 1 && hall.complete && hall.naturalWidth) {  /* the second shower, in a picture of its own */
+        var s = p.s, W = c.canvas.width / s, H = c.canvas.height / s, w = Math.min(500, W * 0.38), h = w * IN[3] / IN[2], x = W - p.ox / s - w - 46, y = H - p.oy / s - h - 168, k = w / IN[2], a = Math.min(1, T / 0.4);
+        c.save(); c.globalAlpha = a; c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, 22); else c.rect(x, y, w, h); c.clip(); c.drawImage(hall, IN[0], IN[1], IN[2], IN[3], x, y, w, h); c.fillStyle = "rgba(11,23,49,.3)"; c.fillRect(x, y, w, h);
+        fall(c, x + (912 - IN[0]) * k, y + (268 - IN[1]) * k, y + h, 14 * k, 60 * k, 0.6, a);
+        g = c.createLinearGradient(0, y + h * 0.55, 0, y + h); g.addColorStop(0, "rgba(9,18,40,0)"); g.addColorStop(1, "rgba(9,18,40,.8)"); c.fillStyle = g; c.fillRect(x, y, w, h); c.fillStyle = "#f3f1ec"; c.font = "600 " + Math.round(12.5 * (window.devicePixelRatio > 1 ? 2 : 1) / s) + "px " + FONT; c.fillText("Hall bath", x + 22, y + h - 20); c.restore();
+        c.globalAlpha = a; c.strokeStyle = "rgba(243,241,236,.85)"; c.lineWidth = 3; c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, 22); else c.rect(x, y, w, h); c.stroke(); c.globalAlpha = 1;
+      }
+      if (mode === 0) { var q = Math.min(1, T / 6.5), v = Math.max(1, Math.round(45 * q * (2 - q))); if (v !== min) { min = v; hud.firstChild.textContent = v + " min"; } }
+    }
+    var min = 0, p = photo(art, "v/bath/base.jpg", "The primary bath with the shower running", 0, draw), hud = el("p", "inc-hud", "<b>1 min</b>still hot"); art.appendChild(hud);
+    var say = sayer(art), TX = [["1 min", "still hot", "<b>Take your time.</b> It heats the water as you use it, so there is no tank to empty."], ["2 showers", "both hot", "<b>Two at once.</b> The heater turns itself up to keep them both hot."], ["6:30 am", "hot water is waiting", "<b>No standing around.</b> The pump has already brought hot water to the primary bath."]];
+    function start(m) { mode = m; T = 0; min = 0; if (m !== 0) fog = Math.min(fog, 0.4); if (m === 1 && !hall.src) { hall.onload = function () { if (REDUCE) p.still(); }; hall.src = "v/hallbath/base.jpg"; } hud.innerHTML = "<b>" + TX[m][0] + "</b>" + TX[m][1]; say(TX[m][2]); if (REDUCE) { T = 9; fog = 1; p.still(); } }
+    chips(ctl, [[0, "Long shower"], [1, "Two at once"], [2, "6:30 am"]], start); say(TX[0][2]);
+    return { enter: function () { start(0); }, show: p.show, hide: p.hide };
+  };
+
+  /* ---------- an outage: the utility line drops, the generator starts, and the chosen circuits come back ---------- */
   ART.power = function (art, ctl) {
-    var T = ["Lights", "Fridge", "Furnace", "Wi-Fi", "Garage", "Alarm", "Oven", "Dryer", "Charger"], t = clock(), out = false;
+    var T = ["Lights", "Fridge", "Heat", "Wi-Fi", "Garage", "Hot water", "Oven", "Dryer", "Charger"], t = clock(), out = false;
     var h = '<g transform="translate(0 -30)"><path class="i-ln i-dim" d="M112 96V432M92 114H132M60 432H740"/><path class="ut i-flow" d="M112 114Q176 176 226 196"/><path class="cut" d="M160 146l18 18M178 146l-18 18"/><circle class="i-ln" cx="226" cy="198" r="7"/>' +
       '<path class="i-ln" d="M204 206L408 84L612 206"/><path class="i-ln" d="M226 206V432M590 206V432"/>' +
       T.map(function (n, i) { var x = 238 + (i % 3) * 116, y = 222 + Math.floor(i / 3) * 68; return '<g class="ti' + (i > 5 ? " big" : "") + '"><rect x="' + x + '" y="' + y + '" width="108" height="58" rx="11"/><text x="' + (x + 54) + '" y="' + (y + 36) + '" text-anchor="middle">' + n + "</text></g>"; }).join("") +
@@ -344,8 +485,8 @@
     var b = btn(ctl, "Cut the power", "go", function () {
       t.stop(); out = !out; b.textContent = out ? "Bring the power back" : "Cut the power"; b.classList.toggle("on", out);
       if (!out) { sv.setAttribute("class", ""); return say(ON); }
-      sv.setAttribute("class", "is-out"); say("<b>Power cut.</b> The house goes dark.");
-      t.at(1700, function () { sv.setAttribute("class", "is-out is-gen"); say("<b>Generator running.</b> The chosen circuits are back on. The largest appliances wait for the utility."); });
+      sv.setAttribute("class", "is-out"); say("<b>Power is out.</b> The house goes dark.");
+      t.at(1700, function () { sv.setAttribute("class", "is-out is-gen"); say("<b>Back on, by itself.</b> Only the largest appliances wait for the utility."); });
     }), ON = "Utility power is on. The generator stands by.";
     say(ON);
   };
@@ -401,9 +542,21 @@
     say(L[0][2]);
   };
 
-  build(); watch();
+  /* a job is crossed off when it comes into view */
+  function strike() {
+    var rows = root.querySelectorAll(".inc-off,.inc-all li"); if (!window.IntersectionObserver || REDUCE) { each(rows, function (r) { r.classList.add("done"); }); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add("done"); } }); }, { threshold: 0.7, rootMargin: "0px 0px -9% 0px" });
+    each(rows, function (r) { io.observe(r); });
+  }
+
+  build(); watch(); strike();
   S.included.go = function (k) { go(k, true); };
   /* the same PDF as the design studio's, and the short list the studio shows under the selections */
   var pdf = document.getElementById("incPdf"); if (pdf) pdf.onclick = function () { var b = document.getElementById("bPdf2") || document.getElementById("bPdf"); if (b) b.click(); };
+  var sh = document.getElementById("incShare"), url = location.origin + location.pathname + "#included";
+  if (sh) sh.onclick = function () {
+    if (navigator.share) { navigator.share({ title: "The St. James", text: "It all comes with the house. We just move in.", url: url }).catch(function () { }); return; }
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { sh.textContent = "Link copied"; setTimeout(function () { sh.textContent = "Share this home"; }, 2200); }, function () { prompt("Copy this link", url); });
+  };
   var note = document.getElementById("incList"); if (note) note.textContent = S.included.list.map(function (x, i) { return i ? lc(x.name) : x.name; }).join(", ") + ".";
 })();
