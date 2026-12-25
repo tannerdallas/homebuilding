@@ -16,22 +16,22 @@
       lead: "Permanent lights sit under the eaves and along the gables, out of sight by day. Warm white on an ordinary evening, colour for a holiday or a game, all set from your phone. Nobody climbs a ladder in December.",
       facts: [["100 ft", "of lights across the front of the home"], ["60", "lights, each one its own colour"], ["75", "scenes ready to use"]],
       kit: ["Govee Permanent Outdoor Lights Pro, 100 ft: 60 lights at 50 lumens each, rated IP67 for weather", "Colour, warm white and cool white from every light", "Scenes and timers in the app; works with Alexa, Google Assistant and Matter", "A switched outlet in the soffit, so no cord runs down the wall"],
-      name: "Roofline lighting", line: "100 ft of permanent, colour-changing lights across the front" },
+      why: ["During the holiday season, decorating sends about 160 people a day to the emergency room, and more than four in ten of those injuries are falls.", "U.S. Consumer Product Safety Commission, 2024"], name: "Roofline lighting", line: "100 ft of permanent, colour-changing lights across the front" },
     { k: "door", stop: "Front door", at: "At the front door", h: "It shows you who is there and lets the right people in",
       lead: "The doorbell sends the porch to your phone in 4K, wherever you are. The deadbolt opens with a code, your phone or a key, so nobody waits outside and no key hides under the mat. The door from the garage into the house has the same lock.",
       facts: [["4K", "video at the front door"], ["2", "keypad locks: front door and garage entry"], ["Codes", "for family, a sitter or a contractor"]],
       kit: ["Ring Wired Doorbell 4K Pro, hardwired", "Two Schlage Encode Plus deadbolts with built-in Wi-Fi, on the front door and the door from the garage: keypad, phone, Apple home key or key", "ANSI Grade 1, the highest residential security rating", "Lock, unlock and check either door from anywhere"],
-      name: "Video doorbell and keypad locks", line: "4K video doorbell, and Wi-Fi keypad deadbolts on the front door and the door from the garage" },
+      why: ["Three in ten American adults have had a package stolen.", "Security.org package theft report, 2026"], name: "Video doorbell and keypad locks", line: "4K video doorbell, and Wi-Fi keypad deadbolts on the front door and the door from the garage" },
     { k: "yard", stop: "Yard", at: "Around the house", h: "Every door has a sensor and every approach has a camera",
       lead: "Five cameras watch the front door, the driveway, the back yard and both side yards, and the two floodlight cameras light up when something moves. Indoors, an alarm watches the four outside doors and sounds if one opens when it should not.",
       facts: [["5", "cameras outside"], ["4K", "at the door, the driveway and the back yard"], ["4", "door sensors and a motion detector"]],
       kit: ["Ring Floodlight Cam 4K Pro, hardwired, over the driveway and at the back of the house", "Two Ring Outdoor Cam Plus (2K), one on each side of the house", "Ring Alarm 8-piece kit: base station with siren and backup battery, keypad, four door sensors, motion detector, range extender", "Doorbell, cameras and alarm in one app"],
-      name: "Cameras and alarm", line: "Five outdoor cameras and an 8-piece alarm" },
+      why: ["76% of home buyers want security cameras, 36 points more than ten years ago.", "National Association of Home Builders, 2024"], name: "Cameras and alarm", line: "Five outdoor cameras and an 8-piece alarm" },
     { k: "wifi", stop: "Every room", at: "In every room", h: "Wi-Fi that reaches all three levels",
       lead: "Three access points sit on the ceilings, one on each level, and each is wired back to the router. That is how offices are built, and it is why the far bedroom and the lower level are not an afterthought. No extenders plugged into hallway outlets.",
       facts: [["3", "wired access points, one a level"], ["Wi-Fi 7", "the current standard"], ["500 Mbps", "the speed every room is laid out for"]],
       kit: ["UniFi Cloud Gateway Fiber router", "Three UniFi U7 Lite ceiling access points (Wi-Fi 7), powered through their network cable", "UniFi Lite 8 PoE switch", "Cat6 cable to every access point, camera location and TV wall"],
-      name: "Whole-home Wi-Fi 7", line: "Three wired ceiling access points, one on each level" },
+      why: ["The average home with internet now has about 18 connected devices.", "Parks Associates, 2026"], name: "Whole-home Wi-Fi 7", line: "Three wired ceiling access points, one on each level" },
     { k: "audio", stop: "Great room", at: "In the great room and kitchen", h: "Music comes from the ceiling",
       lead: "Speakers are set flush in the ceiling of the great room and the kitchen: nothing on a shelf, no wires to hide. Play one room or both, straight from the music apps already on your phone.",
       facts: [["2", "rooms, played together or apart"], ["4", "speakers flush in the ceiling"], ["Any phone", "plays to them over Wi-Fi"]],
@@ -41,22 +41,22 @@
       lead: "The home is heated and cooled in two zones, each with its own smart thermostat. The bedrooms can run cooler at night without chilling the kitchen, and a sensor in a second room lets each thermostat follow where people are, not just the hall it hangs in.",
       facts: [["2", "zones: main level and upstairs"], ["2", "room sensors included"], ["Air quality", "watched, with a reminder when the filter is due"]],
       kit: ["Two ecobee Smart Thermostat Premium, in the foyer and the upper hall", "A SmartSensor with each, for a second room", "Built-in air quality monitor and filter reminders", "Siri or Alexa built in; works with Apple Home, Alexa and SmartThings"],
-      name: "Smart thermostats", line: "A smart thermostat and a room sensor for each of the two zones" },
+      why: ["A certified smart thermostat saves about 8% on heating and cooling, around $50 a year.", "ENERGY STAR, U.S. Environmental Protection Agency"], name: "Smart thermostats", line: "A smart thermostat and a room sensor for each of the two zones" },
     { k: "power", stop: "Power cut", at: "When the power goes out", h: "The house carries on",
       lead: "A standby generator sits beside the house on the home's natural gas line. When utility power fails it starts by itself and takes over the circuits that matter: the refrigerator, the furnace, the lights, the garage doors and the Wi-Fi. Nobody has to be home, and there is no fuel to fetch.",
       facts: [["16", "circuits stay on"], ["9 kW", "on natural gas"], ["Automatic", "start and switch-over"]],
       kit: ["Generac Guardian 10 kW air-cooled standby generator (9 kW on natural gas)", "16-circuit automatic transfer switch", "Status and maintenance alerts on your phone", "Pad and gas connection beside the house", "5-year limited warranty from the maker"],
-      name: "Standby generator", line: "Automatic generator on natural gas, backing up 16 circuits" },
+      why: ["The average U.S. electricity customer was without power for about 11 hours in 2024, nearly twice the yearly average of the ten years before.", "U.S. Energy Information Administration, 2025"], name: "Standby generator", line: "Automatic generator on natural gas, backing up 16 circuits" },
     { k: "garage", stop: "Garage", at: "In the garage", h: "Ready for an electric car, and it opens from your phone",
       lead: "A 48-amp charger hangs in the single bay on its own circuit, enough to take most electric cars from low to full overnight. Both garage doors are on the Wi-Fi: open or close them from your phone, and get an alert if one is left open. The door into the house has a keypad lock of its own. The walls and ceiling are drywalled, and a pressure-washer hookup waits by the driveway.",
       facts: [["48 A", "charger, up to 11.5 kW"], ["2", "Wi-Fi doors, run from your phone"], ["Keypad", "lock on the door into the house"]],
       kit: ["Emporia Classic Level 2 charger, hardwired at 48 A, with a 25 ft cable", "J1772 or NACS (Tesla) plug, chosen before the home is finished", "Its own 60 A circuit", "Chamberlain or LiftMaster belt-drive openers with built-in Wi-Fi (myQ app) on both doors: open, close and check them from anywhere, an alert when a door is left open, a set time to close", "Schlage Encode Plus keypad deadbolt on the door into the house", "Drywalled walls and ceiling: 860 sq ft, three bays", "Pressure-washer hookup"],
-      name: "EV charger and Wi-Fi garage", line: "48 A car charger, Wi-Fi openers on both doors, a keypad lock on the door into the house, drywall and a pressure-washer hookup" },
+      why: ["Owners of electric cars do 86% of their charging at home.", "J.D. Power home charging study, 2026"], name: "EV charger and Wi-Fi garage", line: "48 A car charger, Wi-Fi openers on both doors, a keypad lock on the door into the house, drywall and a pressure-washer hookup" },
     { k: "walls", stop: "Walls", at: "Behind the walls", h: "Wired before the drywall goes up",
       lead: "The cable for all of this is pulled while the walls are open, when it is simple to do well. Network cable runs to every access point, camera and TV wall, speaker wire to each ceiling speaker, and heavy circuits to the charger and the generator switch. It all comes back to one shelf beside the electrical panel.",
       facts: [["Cat6", "to every access point, camera and TV wall"], ["60 A", "circuit for the car charger"], ["200 A", "electrical service"]],
       kit: ["Cat6 home runs to each access point, camera location and TV wall", "Speaker wire to each ceiling speaker", "Doorbell transformer and wiring at the front door", "Switched soffit outlet for the roofline lights", "60 A circuit to the charger; transfer switch and gas connection for the generator", "A shelf and outlet for the network equipment"],
-      name: "Pre-wiring", line: "Cat6, speaker wire and heavy circuits run before the drywall" }
+      why: ["Home listings that mention hardwired Ethernet or Cat6 rose 66% from 2024 to 2025.", "Realtor.com Home Trends Report, 2025"], name: "Pre-wiring", line: "Cat6, speaker wire and heavy circuits run before the drywall" }
   ];
   var ALSO = { name: "Smart appliances", line: "Wi-Fi kitchen and laundry appliances from one maker, on one app" };
   S.included = { stops: STOPS, also: ALSO, list: STOPS.map(function (s) { return { k: s.k, name: s.name, line: s.line }; }).concat([{ k: "also", name: ALSO.name, line: ALSO.line }]) };
@@ -81,7 +81,7 @@
       var f = el("article", "inc-f"); f.id = "inc-" + s.k; f.dataset.k = s.k;
       var stage = el("div", "inc-stage inc-" + s.k), art = el("div", "inc-art"), ctl = el("div", "inc-ctl");
       stage.appendChild(art); stage.appendChild(ctl); f.appendChild(stage);
-      var b = el("div", "inc-body", '<p class="inc-at">' + s.at + "</p><h3>" + s.h + '</h3><p class="inc-lead">' + s.lead + "</p>" +
+      var b = el("div", "inc-body", '<p class="inc-at">' + s.at + "</p><h3>" + s.h + '</h3><p class="inc-lead">' + s.lead + "</p>" + (s.why ? '<p class="inc-why">' + s.why[0] + "<cite>" + s.why[1] + "</cite></p>" : "") +
         '<dl class="inc-facts">' + s.facts.map(function (x) { return "<div><dt>" + x[0] + "</dt><dd>" + x[1] + "</dd></div>"; }).join("") + "</dl>" +
         '<details class="inc-kit"><summary>Standard equipment<i aria-hidden="true"></i></summary><ul>' + s.kit.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></details>");
       f.appendChild(b); body.appendChild(f);
@@ -92,7 +92,7 @@
     var also = el("div", "inc-also", '<p class="inc-at">In the kitchen and laundry</p><h3>The appliances are on the Wi-Fi too</h3><p class="inc-lead">The kitchen and laundry appliances are Wi-Fi models from one maker, so a single app shows all of them.</p>' +
       '<h3 class="inc-allh">The whole list</h3><ul class="inc-all">' + S.included.list.map(function (x) { return "<li>" + (x.k === "also" ? "<span>" : '<a href="#inc-' + x.k + '" data-k="' + x.k + '">') + "<b>" + x.name + "</b>" + x.line + (x.k === "also" ? "</span>" : "</a>") + "</li>"; }).join("") + "</ul>" +
       '<div class="inc-next"><div><b>Now make it yours</b><span id="incMine">Everything above is settled. The finishes are yours to choose.</span></div><div class="row"><button class="pill" type="button" data-go="studio">Choose finishes</button><button class="pill line" type="button" id="incPdf">Download PDF</button></div></div>' +
-      '<div class="inc-fine"><p>Equipment is named as specified in December 2026. If a model is no longer made when the home is built, one of equal or better performance takes its place. Product names are trademarks of their owners and are used only to identify the equipment.</p>' +
+      '<div class="inc-fine"><p>Equipment is named as specified in December 2026. If a model is no longer made when the home is built, one of equal or better performance takes its place. Product names are trademarks of their owners and are used only to identify the equipment. A figure credited to another organization is its own, from the year shown.</p>' +
       "<p>Camera recording and professional alarm monitoring need a plan from the camera maker. Internet service is not included, and Wi-Fi speed depends on the service and the devices you use. The generator backs up the 16 circuits chosen at the electrical walk-through, not the whole house. Charging time depends on the car.</p>" +
       "<p>The coverage, camera and wiring drawings show design intent. Final locations are set on site.</p></div>");
     body.appendChild(also);
@@ -303,7 +303,7 @@
 
   /* ---------- the great room and kitchen: their own pictures, with the speakers in the ceiling ---------- */
   ART.audio = function (art, ctl) {
-    var R = [["great", "Great room", [[620, 110, 30, 12], [1210, 105, 31, 12.5]]], ["kitchen", "Kitchen", [[770, 105, 30, 12], [1190, 160, 25, 10]]]], box = el("div", "i-rooms"), loaded = false; art.appendChild(box);
+    var R = [["great", "Great room", [[455, 84, 33, 13], [1145, 164, 26, 10]]], ["kitchen", "Kitchen", [[455, 62, 33, 13], [1145, 150, 25, 10]]]], box = el("div", "i-rooms"), loaded = false; art.appendChild(box);
     var rooms = R.map(function (r) {
       var d = el("div", "i-room"), h = '<image data-src="v/' + r[0] + '/base.jpg" width="1600" height="1000"/><rect class="night" width="1600" height="1000"/>';
       r[2].forEach(function (p, j) {
